@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e6">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abi-Trainer"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Abi-Trainer Mathe-LK NRW</title>
+<meta name="description" content="Abi-Training für den Mathe-LK in NRW: Tagesrunde, Übungsaufgaben, Klausurmodus, und Lernplan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+Math&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f5f1e6;--card:#fffdf6;--ink:#1d2733;--mut:#667085;--line:#d6e0ee;--grid:rgba(120,150,200,.16);
+  --acc:#2f64d8;--acc-ink:#fff;--acc-soft:#e3ebfc;--red:#d4574f;--ok:#2b8a57;--ok-soft:#dff3e6;--bad:#c23b32;--bad-soft:#fbe3e0;
+  --hl:#fff0a0;--ana:#3566d6;--geo:#2a9470;--sto:#d4802a;--shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(40,50,80,.07);
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;--sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161c;--card:#1b212a;--ink:#e7ecf3;--mut:#9aa6b6;--line:#2c3644;--grid:rgba(130,160,210,.08);
+  --acc:#7aa2ff;--acc-ink:#0d1420;--acc-soft:#22304d;--red:#e8746c;--ok:#5ec48a;--ok-soft:#1b3326;--bad:#ef7d74;--bad-soft:#3b2220;
+  --hl:#5b4f12;--ana:#7aa2ff;--geo:#55c9a0;--sto:#f0a458;--shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c;--card:#1b212a;--ink:#e7ecf3;--mut:#9aa6b6;--line:#2c3644;--grid:rgba(130,160,210,.08);
+  --acc:#7aa2ff;--acc-ink:#0d1420;--acc-soft:#22304d;--red:#e8746c;--ok:#5ec48a;--ok-soft:#1b3326;--bad:#ef7d74;--bad-soft:#3b2220;
+  --hl:#5b4f12;--ana:#7aa2ff;--geo:#55c9a0;--sto:#f0a458;--shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;min-height:100vh;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:fixed;top:0;bottom:0;left:9px;width:2px;background:var(--red);opacity:.35;pointer-events:none;z-index:0}
+#app{max-width:760px;margin:0 auto;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--hand);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2.5rem}h2{font-size:1.7rem}h3{font-size:1.35rem}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 0 6px;flex-wrap:wrap}
+.top .sub{color:var(--mut);font-size:.9rem}
+.hl{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .15em}
+.sync{font-size:.78rem;color:var(--mut);border:1px dashed var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.sync.on{color:var(--ok);border-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:var(--shadow);min-width:0}
+.card.ruled{background-image:repeating-linear-gradient(transparent,transparent 27px,var(--grid) 28px);}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid2>.card{margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.sb{justify-content:space-between}
+.mut{color:var(--mut)}.sm{font-size:.86rem}.cap{font-size:.78rem;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.alt{background:var(--acc-soft);color:var(--acc)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;padding:4px;min-height:32px}
+.chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:.88rem;margin:3px 4px 3px 0;min-height:34px}
+.chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.badge{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700;margin-right:6px;background:var(--acc-soft);color:var(--acc)}
+.badge.ana{background:color-mix(in srgb,var(--ana) 18%,transparent);color:var(--ana)}
+.badge.geo{background:color-mix(in srgb,var(--geo) 18%,transparent);color:var(--geo)}
+.badge.sto{background:color-mix(in srgb,var(--sto) 20%,transparent);color:var(--sto)}
+.badge.gray{background:var(--line);color:var(--mut)}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
+input[type=checkbox],input[type=radio]{min-height:0;width:20px;height:20px;accent-color:var(--acc);flex:none}
+label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+label.inl{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:1rem;margin:6px 0}
+.pre{white-space:pre-line}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -6px 20px rgba(30,40,60,.08)}
+.tabs-in{display:flex;width:100%;max-width:760px;margin:0 auto}
+.tab{flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:10px;color:var(--mut);font-size:.7rem;font-weight:700;min-height:48px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--acc);background:var(--acc-soft)}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .4s}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.big{font-family:var(--hand);font-size:2.4rem;line-height:1}
+.dots{display:flex;gap:8px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--mut)}
+.dot.on{background:var(--acc);border:2px solid var(--acc);color:var(--acc-ink);font-weight:800}
+.dot.today{border-style:solid;border-color:var(--acc)}
+.flame{width:26px;height:26px;fill:var(--sto);vertical-align:-5px}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:60px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.bar.ana i{background:var(--ana)}.bar.geo i{background:var(--geo)}.bar.sto i{background:var(--sto)}
+.runbar{display:flex;gap:12px;align-items:center;margin-top:16px;font-weight:700}
+.task{border-left:5px solid var(--acc)}
+.task.a-ana{border-left-color:var(--ana)}.task.a-geo{border-left-color:var(--geo)}.task.a-sto{border-left-color:var(--sto)}
+.q{font-family:var(--sans);font-size:1.12rem;font-weight:700;margin:10px 0 14px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.opt.sel{border-color:var(--acc);background:var(--acc-soft)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:14px}
+.fb.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border:1px solid var(--bad)}
+.fb h3{margin-bottom:4px}
+.hint{background:var(--hl);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+.lose{border-left:4px solid var(--red);padding:2px 0 2px 10px;margin:10px 0;font-size:.93rem}
+.op{background:var(--acc-soft);border-radius:8px;padding:8px 12px;font-size:.9rem;margin:10px 0}
+.match{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 4px}
+.match .l{font-weight:700;margin-top:8px}
+.match select{width:100%}
+.steps{margin:8px 0;padding:0;list-style:none}
+.steps li{margin:6px 0}
+.steps .opt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.tm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:700}
+.tm.warn{color:var(--bad)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;padding:0 14px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+details[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+details .body{padding:2px 0 12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.crit{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}
+.score{font-family:var(--hand);font-size:2.6rem;color:var(--acc)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{border-radius:12px;padding:10px 13px;max-width:92%;overflow-wrap:anywhere}
+.msg.u{background:var(--acc-soft);align-self:flex-end}
+.msg.a{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.note{font-size:.85rem;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:.92rem}
+.scroll{overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--acc-soft);padding:0 5px;border-radius:5px;font-size:.9em}
+sup,sub{font-size:.72em;line-height:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Formeln (MathML) */
+math{font-family:"Noto Sans Math","STIX Two Math","Cambria Math","Latin Modern Math",var(--sans);font-size:1.08em;line-height:1.2}
+math[display="block"]{display:block;margin:.55em 0;text-align:center;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+mtd{padding:.05em .25em}
+.q math,.opt math,.body math{max-width:100%}
+.opt math{pointer-events:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--acc-soft);border-radius:5px;padding:.05em .35em;word-break:break-word}
+/* Grafiken */
+.fig{margin:12px 0;padding:8px 8px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig figcaption{font-size:.85rem;color:var(--mut);text-align:center;margin-top:4px}
+svg.gfx{display:block;width:100%;height:auto;max-height:340px;font-family:var(--sans)}
+.gfx .gbg{fill:var(--card)}
+.gfx .gg{stroke:var(--line);stroke-width:1;opacity:.55}
+.gfx .ga{stroke:var(--ink);stroke-width:1.3;opacity:.75}
+.gfx .gt{fill:var(--mut);font-size:10.5px}
+.gfx .gl{fill:var(--ink);font-size:12px;font-weight:700}
+.gfx .glp{fill:var(--mut);font-size:10.5px}
+.gfx .gc{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.gfx .gc0{stroke:var(--acc)}.gfx .gc1{stroke:var(--red)}.gfx .gc2{stroke:var(--geo)}
+.gfx .gl0{fill:var(--acc)}.gfx .gl1{fill:var(--red)}.gfx .gl2{fill:var(--geo)}
+.gfx .gdash2{stroke-dasharray:6 4}
+.gfx .gdash{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+.gfx .gfill{fill:var(--acc);fill-opacity:.22;stroke:none}
+.gfx .gneg{fill:var(--red);fill-opacity:.22}
+.gfx .gp{fill:var(--card);stroke:var(--ink);stroke-width:1.8}
+.gfx .gbar{fill:var(--acc);fill-opacity:.55;stroke:var(--acc);stroke-width:1}
+.gfx .gbhi{fill:var(--red);fill-opacity:.65;stroke:var(--red)}
+.gfx .gtl{stroke:var(--ink);stroke-width:1.4;opacity:.7}
+/* Aufgaben */
+.ggh{background:var(--ok-soft);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.92rem}
+.legend{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.legend li{display:flex;gap:10px;align-items:baseline;background:var(--acc-soft);border-radius:8px;padding:6px 10px}
+.legend li b{font-family:var(--hand);font-size:1.25rem;min-width:1.2em}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.photo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.th{position:relative;display:inline-block}
+.th img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.th .x{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1;padding:0;font:inherit;font-size:16px}
+.msg .th img{width:84px;height:84px}
+.corr{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.corr .note{margin-top:10px}
+.nw{white-space:nowrap}
+
+.uben2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start;margin:14px 0}.uben2>.card{margin:0}
+
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.card.pro input{width:100%;box-sizing:border-box;text-transform:uppercase;letter-spacing:.06em}
+</style></head><body>
+<div id="app"><main id="v"></main></div><nav class="tabs" aria-label="Hauptmenü"><div class="tabs-in" id="nav"></div></nav>
+<script src="config.js"></script><script>var EXPORT_BUILD=true,PRO_BUILD=true;</script><script>
+/*MATH*/
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* Mini-TeX nach MathML. Unterstützt: Brüche, Wurzeln, Hoch/Tief, Integrale, Summen, Vektoren (pmatrix), Binomialkoeffizient, Klammern, Griechisch. */
+var MO={"\\cdot":"·","\\times":"×","\\pm":"±","\\mp":"∓","\\leq":"≤","\\le":"≤","\\geq":"≥","\\ge":"≥","\\neq":"≠","\\ne":"≠","\\approx":"≈","\\to":"→","\\rightarrow":"→","\\Rightarrow":"⇒","\\Leftrightarrow":"⇔","\\iff":"⇔","\\in":"∈","\\infty":"∞","\\cap":"∩","\\cup":"∪","\\perp":"⊥","\\parallel":"∥","\\ldots":"…","\\dots":"…","\\degree":"°","\\prime":"′","\\%":"%","\\angle":"∠","\\mapsto":"↦","\\subset":"⊂","\\emptyset":"∅","\\{":"{","\\}":"}","\\|":"‖","\\sim":"∼","\\circ":"°","\\mid":"|"};
+var MI={"\\pi":"π","\\alpha":"α","\\beta":"β","\\gamma":"γ","\\delta":"δ","\\Delta":"Δ","\\lambda":"λ","\\mu":"μ","\\sigma":"σ","\\varphi":"φ","\\phi":"φ","\\Phi":"Φ","\\Sigma":"Σ","\\theta":"θ","\\varepsilon":"ε","\\rho":"ρ","\\omega":"ω","\\Omega":"Ω","\\tau":"τ"};
+var MFN={ln:1,sin:1,cos:1,tan:1,arcsin:1,arccos:1,arctan:1,exp:1,lim:1,min:1,max:1,log:1};
+function mx(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function mml(src,disp){
+  var s=src.replace(/\{,\}/g,","),i=0;
+  function ws(){while(i<s.length&&/\s/.test(s.charAt(i)))i++}
+  function fail(m){throw new Error(m)}
+  function render(a){
+    var b=a.h;
+    if(a.sub!=null&&a.sup!=null)return (a.under?"<munderover>":"<msubsup>")+b+a.sub+a.sup+(a.under?"</munderover>":"</msubsup>");
+    if(a.sub!=null)return (a.under?"<munder>":"<msub>")+b+a.sub+(a.under?"</munder>":"</msub>");
+    if(a.sup!=null)return "<msup>"+b+a.sup+"</msup>";
+    return b}
+  function group(){ws();if(s.charAt(i)!=="{")return atomOne();i++;var r=seq();if(s.charAt(i)!=="}")fail("}");i++;return "<mrow>"+r+"</mrow>"}
+  function atomOne(){var a=atom(true);return a.h}
+  function seq(){
+    var out=[];
+    while(i<s.length){
+      ws();var c=s.charAt(i);
+      if(c===""||c==="}")break;
+      if(c==="&"||s.substr(i,2)==="\\\\"||s.substr(i,6)==="\\right"||s.substr(i,4)==="\\end")break;
+      if(c==="^"||c==="_"){
+        i++;var arg="<mrow>"+(function(){ws();if(s.charAt(i)==="{"){i++;var r=seq();if(s.charAt(i)!=="}")fail("}");i++;return r}return atom(true).h})()+"</mrow>";
+        var last=out[out.length-1];if(!last){last={h:"<mrow></mrow>"};out.push(last)}
+        if(c==="^")last.sup=(last.sup||"")+arg;else last.sub=arg;continue}
+      if(c==="'"){i++;var l=out[out.length-1];if(l)l.sup=(l.sup||"")+"<mo>′</mo>";continue}
+      out.push(atom(false))}
+    return out.map(render).join("")}
+  function atom(one){
+    ws();var c=s.charAt(i);
+    if(c==="{"){i++;var r=seq();if(s.charAt(i)!=="}")fail("}");i++;return{h:"<mrow>"+r+"</mrow>"}}
+    if(c==="\\"){
+      var m=/^\\([A-Za-z]+|.)/.exec(s.slice(i));if(!m)fail("\\");var cmd="\\"+m[1];i+=m[0].length;
+      return command(cmd)}
+    if(/\d/.test(c)){
+      if(one){i++;return{h:"<mn>"+c+"</mn>"}}
+      var d=/^\d+(?:[.,]\d+)?/.exec(s.slice(i))[0];i+=d.length;return{h:"<mn>"+d+"</mn>"}}
+    if(/[A-Za-zÄÖÜäöüß]/.test(c)){i++;return{h:"<mi>"+c+"</mi>"}}
+    i++;
+    if(c==="-")return{h:"<mo>−</mo>"};
+    if(c==="*")return{h:"<mo>·</mo>"};
+    if(c==="~")return{h:'<mspace width=".3em"></mspace>'};
+    if(c==="("||c===")"||c==="["||c==="]"||c==="|")return{h:'<mo stretchy="false">'+c+'</mo>'};
+    if(c===","||c===";")return{h:"<mo>"+c+"</mo>"};
+    return{h:"<mo>"+mx(c)+"</mo>"}}
+  function arg(){return group()}
+  function command(cmd){
+    var n=cmd.slice(1),h,t;
+    if(MO[cmd])return{h:"<mo>"+MO[cmd]+"</mo>"};
+    if(MI[cmd])return{h:"<mi>"+MI[cmd]+"</mi>"};
+    if(MFN[n]){var u=(n==="lim");return{h:'<mi mathvariant="normal">'+n+'</mi><mo>&#x2061;</mo>',under:u}}
+    switch(n){
+    case"frac":case"dfrac":case"tfrac":{var a=arg(),b=arg();return{h:"<mfrac>"+a+b+"</mfrac>"}}
+    case"dbinom":case"binom":{var a2=arg(),b2=arg();return{h:'<mrow><mo>(</mo><mfrac linethickness="0">'+a2+b2+'</mfrac><mo>)</mo></mrow>'}}
+    case"sqrt":{ws();if(s.charAt(i)==="["){var j=s.indexOf("]",i);var idx=mml(s.slice(i+1,j));i=j+1;var x=arg();return{h:"<mroot>"+x+"<mrow>"+idx.replace(/^<math[^>]*><mrow>|<\/mrow><\/math>$/g,"")+"</mrow></mroot>"}}return{h:"<msqrt>"+arg()+"</msqrt>"}}
+    case"vec":case"overrightarrow":{var v=arg();return{h:'<mover accent="true">'+v+'<mo stretchy="true">→</mo></mover>'}}
+    case"bar":case"overline":{var o=arg();return{h:'<mover accent="true">'+o+'<mo stretchy="true">‾</mo></mover>'}}
+    case"text":case"mathrm":case"textbf":case"mathbf":case"operatorname":{ws();if(s.charAt(i)!=="{")fail("text");var j2=s.indexOf("}",i);var tx=s.slice(i+1,j2);i=j2+1;
+      if(n==="text"||n==="textbf")return{h:"<mtext>"+mx(tx).replace(/ /g,"&#160;")+"</mtext>"};
+      return{h:'<mi mathvariant="'+(n==="mathbf"?"bold":"normal")+'">'+mx(tx)+"</mi>"}}
+    case"mathbb":{ws();var j3=s.indexOf("}",i);var L=s.slice(i+1,j3);i=j3+1;var M={R:"ℝ",N:"ℕ",Z:"ℤ",Q:"ℚ"};return{h:"<mi>"+(M[L]||L)+"</mi>"}}
+    case"big":case"Big":case"bigg":case"Bigg":{ws();var bd=s.charAt(i);if(bd==="\\"){bd=s.charAt(i+1);i+=2}else i++;return{h:'<mo stretchy="false">'+mx(bd)+'</mo>'}}
+    case"displaystyle":case"textstyle":return{h:'<mspace width="0"></mspace>'};
+    case"sum":return{h:'<mo largeop="true" stretchy="false">∑</mo>',under:true};
+    case"prod":return{h:'<mo largeop="true" stretchy="false">∏</mo>',under:true};
+    case"int":return{h:'<mo largeop="true" stretchy="false">∫</mo>'};
+    case"left":{ws();var dl=s.charAt(i);if(dl==="\\"){var mm=/^\\(.)/.exec(s.slice(i));dl=mm[1];i+=2}else i++;
+      var inner=seq();if(s.substr(i,6)!=="\\right")fail("right");i+=6;ws();var dr=s.charAt(i);if(dr==="\\"){dr=s.charAt(i+1);i+=2}else i++;
+      function d(x){return x==="."?"":'<mo fence="true" stretchy="true">'+(x==="|"?"|":mx(x))+"</mo>"}
+      return{h:"<mrow>"+d(dl)+inner+d(dr)+"</mrow>"}}
+    case"begin":{ws();var j4=s.indexOf("}",i);var env=s.slice(i+1,j4);i=j4+1;
+      var rows=[],row=[],cell="";
+      while(true){cell=seq();row.push("<mtd>"+cell+"</mtd>");
+        if(s.substr(i,2)==="\\\\"){i+=2;rows.push(row);row=[];continue}
+        if(s.charAt(i)==="&"){i++;continue}
+        if(s.substr(i,4)==="\\end"){i+=4;ws();var j5=s.indexOf("}",i);i=j5+1;rows.push(row);break}
+        fail("env")}
+      rows=rows.filter(function(r){return r.join("")!=="<mtd></mtd>"});
+      var tbl='<mtable columnalign="center" rowspacing="0.2em" columnspacing="0.8em">'+rows.map(function(r){return "<mtr>"+r.join("")+"</mtr>"}).join("")+"</mtable>";
+      var op={pmatrix:["(",")"],bmatrix:["[","]"],vmatrix:["|","|"],matrix:["",""]}[env]||["",""];
+      return{h:"<mrow>"+(op[0]?'<mo fence="true" stretchy="true">'+op[0]+"</mo>":"")+tbl+(op[1]?'<mo fence="true" stretchy="true">'+op[1]+"</mo>":"")+"</mrow>"}}
+    case",":return{h:'<mspace width=".17em"></mspace>'};
+    case";":return{h:'<mspace width=".28em"></mspace>'};
+    case" ":return{h:'<mspace width=".3em"></mspace>'};
+    case"quad":return{h:'<mspace width="1em"></mspace>'};
+    case"qquad":return{h:'<mspace width="2em"></mspace>'};
+    case"!":return{h:""};
+    }
+    fail("cmd "+cmd)}
+  try{
+    var r=seq();if(i<s.length)fail("rest");
+    return "<math"+(disp?' display="block"':"")+"><mrow>"+r+"</mrow></math>"}
+  catch(e){return "<code>"+mx(src)+"</code>"}}
+function txt(t){return esc(t).replace(/\^\{([^}]*)\}/g,"<sup>$1</sup>").replace(/_\{([^}]*)\}/g,"<sub>$1</sub>")}
+function tx(s){
+  s=String(s==null?"":s);var out="",last=0,re=/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g,m;
+  while((m=re.exec(s))){out+=txt(s.slice(last,m.index));var h=mml(m[1]!=null?m[1]:m[2],m[1]!=null),pm=m[1]==null?/^[.,;:!?)]+/.exec(s.slice(re.lastIndex)):null;
+    if(pm){h='<span class="nw">'+h+esc(pm[0])+'</span>';re.lastIndex+=pm[0].length}
+    out+=h;last=re.lastIndex}
+  return out+txt(s.slice(last))}
+/*ENDMATH*/
+/*GFX*/
+/* Kleine SVG-Grafiken: Funktionsgraphen, Säulendiagramme (Binomial), Normalverteilung, Baumdiagramm, Schrägbild. */
+function gn(v){var r=Math.round(v*1000)/1000;return String(r).replace(".",",").replace("-","−")}
+function gstep(range,target){var raw=range/target,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function gfn(e){return new Function("x","with(Math){return ("+e+")}")}
+function gT(x,y,t,cls,anc){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="'+(cls||"gt")+'"'+(anc?' text-anchor="'+anc+'"':"")+'>'+esc(t)+'</text>'}
+function gOpen(W,H,alt){return '<svg class="gfx" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(alt||"Grafik")+'" preserveAspectRatio="xMidYMid meet">'}
+function gWrap(svg,g){return '<figure class="fig">'+svg+'</svg>'+(g.cap?'<figcaption>'+tx(g.cap)+'</figcaption>':"")+'</figure>'}
+
+/* Koordinatensystem mit Gitter, Achsen, Beschriftung */
+function gFrame(W,H,xs,ys,o){
+  o=o||{};var L=o.L||38,R=12,T=12,B=o.B||26,gw=W-L-R,gh=H-T-B;
+  function X(v){return L+(v-xs[0])/(xs[1]-xs[0])*gw}
+  function Y(v){return H-B-(v-ys[0])/(ys[1]-ys[0])*gh}
+  var sx=o.sx||gstep(xs[1]-xs[0],7),sy=o.sy||gstep(ys[1]-ys[0],5),h="",v;
+  h+='<rect x="'+L+'" y="'+T+'" width="'+gw+'" height="'+gh+'" class="gbg"/>';
+  for(v=Math.ceil(xs[0]/sx-1e-9)*sx;v<=xs[1]+1e-9;v+=sx)h+='<line x1="'+X(v).toFixed(1)+'" y1="'+T+'" x2="'+X(v).toFixed(1)+'" y2="'+(H-B)+'" class="gg"/>';
+  for(v=Math.ceil(ys[0]/sy-1e-9)*sy;v<=ys[1]+1e-9;v+=sy)h+='<line x1="'+L+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(v).toFixed(1)+'" class="gg"/>';
+  var ax=(!o.noyax&&0>=xs[0]&&0<=xs[1])?X(0):L,ay=(0>=ys[0]&&0<=ys[1])?Y(0):H-B;
+  h+='<line x1="'+L+'" y1="'+ay.toFixed(1)+'" x2="'+(W-R)+'" y2="'+ay.toFixed(1)+'" class="ga"/><line x1="'+ax.toFixed(1)+'" y1="'+T+'" x2="'+ax.toFixed(1)+'" y2="'+(H-B)+'" class="ga"/>';
+  if(!o.nolab){
+    for(v=Math.ceil(xs[0]/sx-1e-9)*sx;v<=xs[1]+1e-9;v+=sx){if(Math.abs(v)<1e-9&&ax>L+2)continue;h+=gT(X(v),H-B+14,gn(v),"gt","middle")}
+    for(v=Math.ceil(ys[0]/sy-1e-9)*sy;v<=ys[1]+1e-9;v+=sy){if(Math.abs(v)<1e-9&&ay<H-B-2)continue;h+=gT(L-5,Y(v)+4,gn(v),"gt","end")}}
+  return{h:h,X:X,Y:Y,L:L,R:R,T:T,B:B,W:W,H:H}}
+
+function gFn(g){
+  var W=420,H=g.h||250,xs=g.x,ys=g.y,F=gFrame(W,H,xs,ys,g),X=F.X,Y=F.Y,h=F.h,cid="c"+Math.floor(Math.random()*1e9);
+  h+='<clipPath id="'+cid+'"><rect x="'+F.L+'" y="'+F.T+'" width="'+(W-F.L-F.R)+'" height="'+(H-F.T-F.B)+'"/></clipPath><g clip-path="url(#'+cid+')">';
+  var fs=(g.f||[]).map(function(c){return{fn:gfn(c.e),c:c}});
+  var As=g.a?(Array.isArray(g.a)?g.a:[g.a]):[];
+  (g.r||[]).forEach(function(r){h+='<rect x="'+X(r[0]).toFixed(1)+'" y="'+Y(r[3]).toFixed(1)+'" width="'+(X(r[2])-X(r[0])).toFixed(1)+'" height="'+(Y(r[1])-Y(r[3])).toFixed(1)+'" class="gfill"/>'});
+  As.forEach(function(A){var f1=A.f!=null?gfn(A.f):fs[A.i||0].fn,f2=A.g!=null?gfn(A.g):function(){return 0},n=80,up=[],dn=[];
+    for(var k=0;k<=n;k++){var x=A.from+(A.to-A.from)*k/n;up.push(X(x).toFixed(1)+","+Y(f1(x)).toFixed(1));dn.unshift(X(x).toFixed(1)+","+Y(f2(x)).toFixed(1))}
+    h+='<polygon points="'+up.concat(dn).join(" ")+'" class="gfill'+(A.neg?" gneg":"")+'"/>'});
+  (g.v||[]).forEach(function(x){h+='<line x1="'+X(x).toFixed(1)+'" y1="'+F.T+'" x2="'+X(x).toFixed(1)+'" y2="'+(H-F.B)+'" class="gdash"/>'});
+  (g.hl||[]).forEach(function(y){h+='<line x1="'+F.L+'" y1="'+Y(y).toFixed(1)+'" x2="'+(W-F.R)+'" y2="'+Y(y).toFixed(1)+'" class="gdash"/>'});
+  fs.forEach(function(o,idx){
+    var pts=[],seg="",N=240,prev=null;
+    for(var k=0;k<=N;k++){var x=xs[0]+(xs[1]-xs[0])*k/N,y;try{y=o.fn(x)}catch(e){y=NaN}
+      if(!isFinite(y)||Math.abs(y)>1e6){if(seg)pts.push(seg);seg="";continue}
+      seg+=(seg?" ":"")+X(x).toFixed(1)+","+Y(y).toFixed(1)}
+    if(seg)pts.push(seg);
+    pts.forEach(function(p){h+='<polyline points="'+p+'" class="gc gc'+(o.c.c==null?idx:o.c.c)+(o.c.d?" gdash2":"")+'"/>'})});
+  h+='</g>';
+  fs.forEach(function(o,idx){if(o.c.t!=null){var lx=o.c.lx!=null?o.c.lx:xs[1]-(xs[1]-xs[0])*.08,ly=o.fn(lx);if(isFinite(ly))h+=gT(X(lx)+4,Y(ly)-6,o.c.t,"gl gl"+(o.c.c==null?idx:o.c.c))}});
+  (g.p||[]).forEach(function(p){var px=X(p[0]),py=Y(p[1]),d=p[3]||"ur",dx=d.indexOf("l")>=0?-6:6,dy=d.indexOf("u")>=0?-6:14;
+    h+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="3.6" class="gp"/>';if(p[2])h+=gT(px+dx,py+dy,p[2],"gl",dx<0?"end":"start")});
+  return gWrap(gOpen(W,H,g.alt||"Funktionsgraph"),g).replace("</svg>",h+"</svg>")}
+
+function gBinom(n,p){var a=[],q=Math.pow(1-p,n),k;a[0]=q;for(k=0;k<n;k++)a[k+1]=a[k]*(n-k)/(k+1)*p/(1-p);return a}
+function gBars(g){
+  var W=420,H=g.h||220,v=[],k;
+  if(g.n!=null){var pm=gBinom(g.n,g.p),mu=g.n*g.p,sg=Math.sqrt(g.n*g.p*(1-g.p)),a=g.from!=null?g.from:Math.max(0,Math.floor(mu-4*sg)),b=g.to!=null?g.to:Math.min(g.n,Math.ceil(mu+4*sg));for(k=a;k<=b;k++)v.push([k,pm[k]])}
+  else v=g.v;
+  var x0=v[0][0]-.7,x1=v[v.length-1][0]+.7,mx=Math.max.apply(null,v.map(function(z){return z[1]}));
+  var ymax=g.ymax||gstep(mx*1.15,5)*Math.ceil(mx*1.15/gstep(mx*1.15,5));
+  var sx=v.length>22?Math.ceil(v.length/11):1;
+  var F=gFrame(W,H,[x0,x1],[0,ymax],{nolab:true,sx:9999,sy:g.sy,noyax:true}),X=F.X,Y=F.Y,h=F.h,bw=(F.X(1)-F.X(0))*.82;
+  v.forEach(function(z,i){var hi=(g.hi||[]).indexOf(z[0])>=0;h+='<rect x="'+(X(z[0])-bw/2).toFixed(1)+'" y="'+Y(z[1]).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,Y(0)-Y(z[1])).toFixed(1)+'" class="'+(hi?"gbar gbhi":"gbar")+'"/>';
+    if(i%sx===0)h+=gT(X(z[0]),H-F.B+14,String(z[0]),"gt","middle")});
+  var sy=g.sy||gstep(ymax,5);for(var yv=0;yv<=ymax+1e-9;yv+=sy)h+=gT(F.L-5,Y(yv)+4,gn(yv),"gt","end");
+  return gWrap(gOpen(W,H,g.alt||"Säulendiagramm einer Wahrscheinlichkeitsverteilung"),g).replace("</svg>",h+"</svg>")}
+
+function gNorm(g){
+  var W=420,H=g.h||210,mu=g.mu,s=g.s,xs=[mu-4*s,mu+4*s],pdf=function(x,m,sg){return Math.exp(-.5*Math.pow((x-m)/sg,2))/(sg*Math.sqrt(2*Math.PI))};
+  var s2=g.c2,peak=Math.max(pdf(mu,mu,s),s2?pdf(s2.mu,s2.mu,s2.s):0),ymax=peak*1.15;
+  if(s2){xs=[Math.min(mu-4*s,s2.mu-4*s2.s),Math.max(mu+4*s,s2.mu+4*s2.s)]}
+  var F=gFrame(W,H,xs,[0,ymax],{nolab:true,sx:9999,sy:9999,L:20}),X=F.X,Y=F.Y,h=F.h,k,pts=[];
+  if(g.shade){var a=g.shade[0]==null?xs[0]:g.shade[0],b=g.shade[1]==null?xs[1]:g.shade[1],up=[];up.push(X(a).toFixed(1)+","+Y(0).toFixed(1));for(k=0;k<=60;k++){var x=a+(b-a)*k/60;up.push(X(x).toFixed(1)+","+Y(pdf(x,mu,s)).toFixed(1))}up.push(X(b).toFixed(1)+","+Y(0).toFixed(1));h+='<polygon points="'+up.join(" ")+'" class="gfill"/>'}
+  for(k=0;k<=200;k++){var x2=xs[0]+(xs[1]-xs[0])*k/200;pts.push(X(x2).toFixed(1)+","+Y(pdf(x2,mu,s)).toFixed(1))}
+  h+='<polyline points="'+pts.join(" ")+'" class="gc gc0"/>';
+  if(s2){pts=[];for(k=0;k<=200;k++){var x3=xs[0]+(xs[1]-xs[0])*k/200;pts.push(X(x3).toFixed(1)+","+Y(pdf(x3,s2.mu,s2.s)).toFixed(1))}h+='<polyline points="'+pts.join(" ")+'" class="gc gc1"/>';
+    if(g.t1)h+=gT(X(mu)+4,Y(pdf(mu,mu,s))-6,g.t1,"gl gl0");if(g.t2)h+=gT(X(s2.mu)+4,Y(pdf(s2.mu,s2.mu,s2.s))-6,g.t2,"gl gl1")}
+  var lab=g.ticks||[mu-2*s,mu-s,mu,mu+s,mu+2*s];lab.forEach(function(t){h+='<line x1="'+X(t).toFixed(1)+'" y1="'+(Y(0)).toFixed(1)+'" x2="'+X(t).toFixed(1)+'" y2="'+(Y(0)+4).toFixed(1)+'" class="ga"/>'+gT(X(t),H-F.B+16,gn(t),"gt","middle")});
+  return gWrap(gOpen(W,H,g.alt||"Dichtefunktion einer Normalverteilung"),g).replace("</svg>",h+"</svg>")}
+
+function gTree(g){
+  var W=420,n=0;g.L2.forEach(function(a){n+=a.length});var H=g.h||Math.max(170,n*44+20),x0=26,x1=150,x2=300,y=[],ys1=[],h="",i,j,pp=function(p){return typeof p==="number"?gn(p):String(p)};
+  var rows=g.L2.map(function(a){return a.length}),idx=0,top=24,dy=(H-2*top)/Math.max(1,n-1);
+  g.L1.forEach(function(a,i){var cs=[];g.L2[i].forEach(function(b,j){cs.push(top+dy*(idx++))});ys1.push((cs[0]+cs[cs.length-1])/2);y.push(cs)});
+  var r=(ys1[0]+ys1[ys1.length-1])/2;
+  function line(xa,ya,xb,yb,p){h+='<line x1="'+xa+'" y1="'+ya.toFixed(1)+'" x2="'+xb+'" y2="'+yb.toFixed(1)+'" class="gtl"/>'+gT(xa+(xb-xa)*.5,(ya+yb)/2+(yb>ya+1?14:-6),pp(p),"glp","middle")}
+  h+='<circle cx="'+x0+'" cy="'+r.toFixed(1)+'" r="4" class="gp"/>';
+  g.L1.forEach(function(a,i){line(x0,r,x1,ys1[i],a[1]);h+='<circle cx="'+x1+'" cy="'+ys1[i].toFixed(1)+'" r="4" class="gp"/>'+gT(x1+8,ys1[i]-8,a[0],"gl");
+    g.L2[i].forEach(function(b,j){line(x1,ys1[i],x2,y[i][j],b[1]);h+='<circle cx="'+x2+'" cy="'+y[i][j].toFixed(1)+'" r="4" class="gp"/>'+gT(x2+9,y[i][j]+4,a[0]+" und "+b[0],"gl")})});
+  return gWrap(gOpen(W,H,g.alt||"Baumdiagramm"),g).replace("</svg>",h+"</svg>")}
+
+function gSolid(g){
+  var W=420,H=g.h||250,V=g.V,P={},nm,all=[];
+  function pr(p){return[p[1]-.35*p[0],p[2]-.35*p[0]]}
+  for(nm in V){P[nm]=pr(V[nm]);all.push(P[nm])}
+  var org=pr([0,0,0]),ex=pr([g.ax?g.ax[0]:0,0,0]),ey=pr([0,g.ax?g.ax[1]:0,0]),ez=pr([0,0,g.ax?g.ax[2]:0]);
+  if(g.ax){all.push(org,ex,ey,ez)}
+  var mnx=Math.min.apply(null,all.map(function(p){return p[0]})),mxx=Math.max.apply(null,all.map(function(p){return p[0]})),mny=Math.min.apply(null,all.map(function(p){return p[1]})),mxy=Math.max.apply(null,all.map(function(p){return p[1]}));
+  var pad=26,sc=Math.min((W-2*pad)/(mxx-mnx||1),(H-2*pad)/(mxy-mny||1));
+  var ox=(W-(mxx-mnx)*sc)/2,oy=(H-(mxy-mny)*sc)/2;
+  function S(p){return[ox+(p[0]-mnx)*sc,H-oy-(p[1]-mny)*sc]}
+  var h="";
+  if(g.face){var pts=g.face.map(function(k){var q=S(P[k]);return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ");h+='<polygon points="'+pts+'" class="gfill"/>'}
+  if(g.ax){[["x₁",ex],["x₂",ey],["x₃",ez]].forEach(function(a){var o=S(org),e=S(a[1]);h+='<line x1="'+o[0].toFixed(1)+'" y1="'+o[1].toFixed(1)+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" class="ga"/>'+gT(e[0]+(a[0]==="x₁"?-12:6),e[1]+(a[0]==="x₃"?-4:12),a[0],"gt")})}
+  (g.E||[]).forEach(function(e){var a=S(P[e[0]]),b=S(P[e[1]]);h+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" class="gc gc'+(e[3]||0)+(e[2]?" gdash2":"")+'"/>'});
+  for(nm in P){var q=S(P[nm]),d=(g.lab&&g.lab[nm])||"ur",dx=d.indexOf("l")>=0?-7:7,dy=d.indexOf("u")>=0?-6:14;
+    h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" class="gp"/>'+gT(q[0]+dx,q[1]+dy,nm,"gl",dx<0?"end":"start")}
+  return gWrap(gOpen(W,H,g.alt||"Schrägbild"),g).replace("</svg>",h+"</svg>")}
+
+function gfx(g){
+  if(!g)return"";
+  try{return({fn:gFn,bars:gBars,norm:gNorm,tree:gTree,solid:gSolid})[g.k](g)}catch(e){return""}}
+/*ENDGFX*/
+var AREAS={"ana":"Analysis","geo":"Geometrie","sto":"Stochastik"};
+var Q=[{"id":"a01","a":"ana","t":"mc","tg":"Produktregel","op":"Bestimmen","te":"A","lv":1,"q":"Bestimmen Sie die Ableitung von $f(x)=x^{2}\\cdot e^{x}$.","o":["$f'(x)=(2x+x^{2})\\cdot e^{x}$","$f'(x)=2x\\cdot e^{x}$","$f'(x)=x^{2}\\cdot e^{x}$","$f'(x)=(2x-x^{2})\\cdot e^{x}$"],"c":0,"h":"Produktregel mit $u=x^{2}$ und $v=e^{x}$.","e":"$u'=2x$ und $v'=e^{x}$. Also $f'(x)=2x\\cdot e^{x}+x^{2}\\cdot e^{x}=(2x+x^{2})\\cdot e^{x}$.","p":"Viele rechnen nur $u'\\cdot v'$. Die Produktregel hat zwei Summanden.","gg":"`f(x)=x^2 e^x` eingeben, dann `Ableitung(f)` oder `f'(x)`. Zur Kontrolle mit der Hand rechnen: Im Abitur zählt der Ansatz."},{"id":"a02","a":"ana","t":"mc","tg":"Integral","op":"Berechnen","te":"A","lv":1,"q":"Berechnen Sie $\\displaystyle\\int_{0}^{1}(2x+1)\\,dx$.","o":["$1$","$2$","$3$","$0{,}5$"],"c":1,"h":"Erst eine Stammfunktion bilden, dann $F(1)-F(0)$.","e":"$F(x)=x^{2}+x$. $F(1)-F(0)=2-0=2$.","p":"Beim Einsetzen die untere Grenze nicht vergessen."},{"id":"a03","a":"ana","t":"mc","tg":"Wendestellen","op":"Begründen","te":"A","lv":2,"q":"Welche Bedingung ist hinreichend dafür, dass $x_0$ eine Wendestelle von $f$ ist?","o":["$f'(x_0)=0$ und $f''(x_0)\\neq0$","$f''(x_0)=0$ und $f'''(x_0)\\neq0$","$f(x_0)=0$ und $f'(x_0)\\neq0$","$f''(x_0)>0$"],"c":1,"h":"Wendestelle heißt: Die Krümmung wechselt. Das hat mit $f''$ zu tun.","e":"Notwendig ist $f''(x_0)=0$. Hinreichend ist zusätzlich $f'''(x_0)\\neq0$ (oder ein Vorzeichenwechsel von $f''$). Die erste Antwort beschreibt eine Extremstelle.","p":"Notwendig und hinreichend nicht verwechseln."},{"id":"a04","a":"ana","t":"mc","tg":"Sinusfunktion","op":"Bestimmen","te":"A","lv":1,"q":"Welche kleinste positive Periode hat $g(x)=\\sin(2x)+1$?","o":["$\\pi$","$2\\pi$","$\\dfrac{\\pi}{2}$","$4\\pi$"],"c":0,"h":"Bei $\\sin(b\\cdot x)$ ist die Periode $\\dfrac{2\\pi}{b}$.","e":"Hier ist $b=2$, also $\\dfrac{2\\pi}{2}=\\pi$. Das „$+1$“ verschiebt nur nach oben.","p":""},{"id":"a05","a":"ana","t":"mc","tg":"Logarithmus","op":"Bestimmen","te":"A","lv":1,"q":"Bestimmen Sie den maximalen Definitionsbereich von $h(x)=\\ln(x-2)$.","o":["$x>2$","$x\\geq2$","$x>0$","$x\\neq2$"],"c":0,"h":"Das Argument des Logarithmus muss positiv sein.","e":"$x-2>0$ ergibt $x>2$, also $D=\\,]2;\\infty[$.","p":"$x\\geq2$ ist falsch: $\\ln(0)$ ist nicht definiert."},{"id":"a07","a":"ana","t":"num","tg":"Kettenregel","op":"Berechnen","te":"A","lv":1,"q":"Berechnen Sie $g'(1)$ für $g(x)=(2x+1)^{3}$.","v":54,"tol":0.0001,"h":"Äußere Ableitung mal innere Ableitung.","e":"$g'(x)=3\\cdot(2x+1)^{2}\\cdot2=6\\cdot(2x+1)^{2}$. Bei $x=1$: $6\\cdot9=54$.","p":"Die innere Ableitung 2 gehört dazu. Ohne sie erhält man 27."},{"id":"a10","a":"ana","t":"mc","tg":"Steckbriefaufgabe","op":"Angeben","te":"A","lv":2,"q":"Der Graph von $f(x)=ax^{3}+bx^{2}+cx+d$ hat im Punkt $H(0\\,|\\,2)$ einen Hochpunkt. Welche Bedingungen gehören dazu?","o":["$f(0)=2$ und $f'(0)=0$","$f(0)=2$ und $f''(0)=0$","$f'(0)=2$ und $f(0)=0$","$f(2)=0$ und $f'(2)=0$"],"c":0,"h":"Ein Punkt $(x\\,|\\,y)$ liefert $f(x)=y$. Ein Extrempunkt liefert zusätzlich $f'(x)=0$.","e":"Der Punkt liegt auf dem Graphen: $f(0)=2$. Hochpunkt heißt waagerechte Tangente: $f'(0)=0$. Die Art (Hochpunkt) prüft man danach mit $f''(0)<0$.","p":"Pro Information eine Gleichung. Aufschreiben, welche Eigenschaft welche Gleichung liefert."},{"id":"a11","a":"ana","t":"mc","tg":"Transformationen","op":"Bestimmen","te":"A","lv":2,"q":"Welchen Wertebereich hat $g(x)=3\\sin\\big(2(x-1)\\big)+4$?","o":["$[1;7]$","$[-3;3]$","$[4;7]$","$[2;8]$"],"c":0,"h":"Amplitude 3, Mittellinie $y=4$.","e":"$\\sin$ liegt zwischen $-1$ und $1$. Mit Faktor 3 und Verschiebung um 4 ergibt sich $[4-3;\\,4+3]=[1;7]$.","p":""},{"id":"a13","a":"ana","t":"num","tg":"Extremwertproblem","op":"Bestimmen","te":"A","lv":2,"q":"Ein Rechteck hat den Umfang $20\\,\\text{m}$. Bestimmen Sie den größtmöglichen Flächeninhalt.","v":25,"tol":0.0001,"u":"m²","h":"Zielfunktion $A(a)=a\\cdot(10-a)$ aus der Nebenbedingung $2a+2b=20$.","e":"$A(a)=10a-a^{2}$. $A'(a)=10-2a=0$ ergibt $a=5$. $A''=-2<0$, also Maximum. $A(5)=25$.","p":"Zielfunktion, Nebenbedingung, Definitionsbereich, Art des Extremums: Jeder Schritt bringt Punkte."},{"id":"a16","a":"ana","t":"reason","tg":"Extremstellen","op":"Begründen","te":"A","lv":2,"q":"Begründen Sie, dass $f(x)=x^{3}+x$ keine Extremstellen besitzt.","mod":"$f'(x)=3x^{2}+1$. Wegen $x^{2}\\geq0$ gilt $f'(x)\\geq1>0$ für alle $x$. Also hat $f'$ keine Nullstelle. Eine Extremstelle braucht $f'(x)=0$. Deshalb gibt es keine Extremstellen ($f$ ist sogar streng monoton steigend).","cr":[["Ableitung $f'(x)=3x^{2}+1$ korrekt",1],["$f'(x)>0$ für alle $x$ begründet ($x^{2}\\geq0$)",1],["Schluss: keine Nullstelle von $f'$, also keine Extremstelle",1]],"h":"Notwendige Bedingung für Extremstellen: $f'(x)=0$.","p":"„Begründen“ verlangt ganze Sätze mit Fachbegriffen."},{"id":"a18","a":"ana","t":"match","tg":"Funktionseigenschaften","op":"Zuordnen","te":"A","lv":1,"q":"Ordnen Sie jedem Funktionsterm die passende Eigenschaft zu.","L":["$f(x)=e^{-x}$","$f(x)=\\ln(x)$","$f(x)=\\sqrt{x}$","$f(x)=x^{3}-x$"],"R":["$D=\\,]0;\\infty[$, Wertebereich $\\mathbb{R}$","streng monoton fallend, Wertebereich $]0;\\infty[$","$D=[0;\\infty[$, Wertebereich $[0;\\infty[$","punktsymmetrisch zum Ursprung, drei Nullstellen"],"m":[1,0,2,3],"h":"Überleg dir bei jeder Funktion Definitionsbereich und Verlauf.","e":"$e^{-x}$ fällt und bleibt positiv. $\\ln(x)$ gibt es nur für $x>0$ und nimmt alle reellen Werte an. $\\sqrt{x}$ startet bei 0. $x^{3}-x=x(x-1)(x+1)$ hat drei Nullstellen und ist ungerade, also punktsymmetrisch.","p":""},{"id":"n15","a":"ana","t":"num","tg":"Gleichungen lösen","op":"Bestimmen","te":"A","lv":1,"q":"Bestimmen Sie die Lösung der Gleichung $e^{2x}=7$ (vier Nachkommastellen).","v":0.973,"tol":0.00006,"h":"Beide Seiten logarithmieren.","e":"$e^{2x}=7$ ergibt $2x=\\ln(7)$, also $x=\\dfrac{\\ln(7)}{2}\\approx0{,}9730$.","p":"Nach dem Logarithmieren noch durch den Faktor $2$ im Exponenten teilen."},{"id":"g01","a":"geo","t":"mc","tg":"Abstand Punkt–Ebene","op":"Berechnen","te":"A","lv":1,"q":"Berechnen Sie den Abstand von $P(2\\,|\\,0\\,|\\,0)$ zur Ebene $E:\\ x_1+2x_2+2x_3=5$.","o":["$1$","$3$","$\\frac{1}{3}$","$\\frac{7}{3}$"],"c":0,"h":"Setze $P$ links ein, ziehe 5 ab, teile durch $|\\vec n|$.","e":"$d=\\dfrac{|2+0+0-5|}{\\sqrt{1+4+4}}=\\dfrac{3}{3}=1$.","p":"Häufiger Fehler: die rechte Seite „$-5$“ vergessen."},{"id":"g02","a":"geo","t":"mc","tg":"Skalarprodukt","op":"Begründen","te":"A","lv":1,"q":"Es seien $\\vec a=\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ und $\\vec b=\\begin{pmatrix}2\\\\-1\\\\0\\end{pmatrix}$. Was gilt?","o":["$\\vec a$ und $\\vec b$ sind parallel","$\\vec a$ und $\\vec b$ sind orthogonal","$\\vec a$ und $\\vec b$ sind gleich lang","Der Winkel beträgt $45^\\circ$"],"c":1,"h":"Berechne $\\vec a\\cdot\\vec b$.","e":"$\\vec a\\cdot\\vec b=1\\cdot2+2\\cdot(-1)+2\\cdot0=0$. Skalarprodukt null heißt orthogonal.","p":""},{"id":"g03","a":"geo","t":"mc","tg":"Geraden","op":"Bestimmen","te":"A","lv":1,"q":"Gegeben ist $g:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+r\\cdot\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$. Welcher Punkt liegt auf $g$?","o":["$(3\\,|\\,2\\,|\\,1)$","$(5\\,|\\,2\\,|\\,0)$","$(5\\,|\\,1\\,|\\,0)$","$(4\\,|\\,2\\,|\\,0)$"],"c":1,"h":"Ein Punkt liegt auf $g$, wenn ein einziges $r$ in allen drei Zeilen passt.","e":"Für $r=2$ ergibt sich $(1+4\\,|\\,0+2\\,|\\,2-2)=(5\\,|\\,2\\,|\\,0)$.","p":""},{"id":"g04","a":"geo","t":"mc","tg":"Ebenen","op":"Angeben","te":"A","lv":1,"q":"Geben Sie einen Normalenvektor von $E:\\ 3x_1-x_2+4x_3=7$ an.","o":["$\\begin{pmatrix}3\\\\-1\\\\4\\end{pmatrix}$","$\\begin{pmatrix}3\\\\1\\\\4\\end{pmatrix}$","$\\begin{pmatrix}7\\\\3\\\\-1\\end{pmatrix}$","$\\begin{pmatrix}-3\\\\-1\\\\4\\end{pmatrix}$"],"c":0,"h":"Die Koeffizienten der Koordinatenform lesen.","e":"Die Koeffizienten vor $x_1,x_2,x_3$ bilden einen Normalenvektor: $\\vec n=\\begin{pmatrix}3\\\\-1\\\\4\\end{pmatrix}$.","p":""},{"id":"g05","a":"geo","t":"mc","tg":"Lagebeziehungen","op":"Begründen","te":"A","lv":2,"q":"Eine Gerade $g$ hat den Richtungsvektor $\\vec u$, die Ebene $E$ den Normalenvektor $\\vec n$. Wann ist $g$ echt parallel zu $E$?","o":["$\\vec u\\cdot\\vec n=0$ und ein Punkt von $g$ liegt nicht in $E$","$\\vec u\\cdot\\vec n\\neq0$","$\\vec u=\\vec n$","$\\vec u$ und $\\vec n$ sind parallel zueinander"],"c":0,"h":"Parallel heißt: Die Richtung liegt in der Ebene, steht also senkrecht auf $\\vec n$.","e":"$\\vec u\\perp\\vec n$ bedeutet, dass $g$ in Richtung der Ebene verläuft. Liegt ein Punkt von $g$ in $E$, liegt $g$ ganz in $E$. Sonst ist $g$ echt parallel.","p":"Nach $\\vec u\\cdot\\vec n=0$ immer noch einen Punkt prüfen."},{"id":"g07","a":"geo","t":"num","tg":"Winkel","op":"Berechnen","te":"A","lv":2,"q":"Berechnen Sie den Winkel $\\varphi$ zwischen $\\vec a=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ und $\\vec b=\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$ in Grad.","v":60,"tol":0.5,"u":"°","h":"$\\cos\\varphi=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}$.","e":"$\\vec a\\cdot\\vec b=1$. $|\\vec a|=|\\vec b|=\\sqrt{2}$. $\\cos\\varphi=\\frac{1}{2}$, also $\\varphi=60^\\circ$.","p":"","gg":"`u=(1,0,1)`, `v=(0,1,1)`, dann `Winkel(u,v)`. Im CAS kommt das Ergebnis im Bogenmaß (π/3). Umrechnen mit `Winkel(u,v)*180/π`. Wenn `Winkel` gesperrt ist: `arccos(Skalarprodukt(u,v)/(Länge(u) Länge(v)))`."},{"id":"g08","a":"geo","t":"num","tg":"Schnittwinkel","op":"Berechnen","te":"A","lv":2,"q":"Eine Gerade hat den Richtungsvektor $\\vec u=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$. Berechnen Sie ihren Schnittwinkel mit der $x_1x_2$-Ebene ($E:\\ x_3=0$) in Grad.","v":45,"tol":0.5,"u":"°","h":"Bei Gerade und Ebene: $\\sin\\alpha=\\dfrac{|\\vec u\\cdot\\vec n|}{|\\vec u|\\cdot|\\vec n|}$.","e":"$\\vec n=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$. $\\sin\\alpha=\\frac{1}{\\sqrt{2}}$, also $\\alpha=45^\\circ$.","p":"Gerade–Ebene: $\\sin\\alpha$, nicht $\\cos\\alpha$."},{"id":"g09","a":"geo","t":"num","tg":"Schnittpunkt","op":"Bestimmen","te":"A","lv":2,"q":"Gegeben sind $g:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+r\\cdot\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ und $E:\\ x_1+x_2+x_3=6$. Bestimmen Sie die $x_1$-Koordinate des Schnittpunkts.","v":4,"tol":0.0001,"h":"Setze die Koordinaten von $g$ in die Ebenengleichung ein.","e":"$(1+2r)+r+(2-r)=3+2r=6$ ergibt $r=1{,}5$. $S(4\\,|\\,1{,}5\\,|\\,0{,}5)$. Also $x_1=4$.","p":"Den Parameter $r$ auch zurück in die Geradengleichung einsetzen.","gg":"`Schnittpunkt(Ebene, Gerade)` im Algebra-Fenster, oder im CAS: `Löse(1+2r + r + 2-r = 6, r)` und dann $r$ in die Gerade einsetzen."},{"id":"g11","a":"geo","t":"num","tg":"Abstand Ebenen","op":"Berechnen","te":"A","lv":2,"q":"Berechnen Sie den Abstand der parallelen Ebenen $E_1:\\ x_1+2x_2+2x_3=3$ und $E_2:\\ x_1+2x_2+2x_3=12$.","v":3,"tol":0.0001,"h":"Nimm einen Punkt von $E_1$ und berechne seinen Abstand zu $E_2$. Oder: Differenz der rechten Seiten durch $|\\vec n|$.","e":"$|\\vec n|=3$. $d=\\dfrac{|12-3|}{3}=3$.","p":""},{"id":"g14","a":"geo","t":"num","tg":"Flächeninhalt","op":"Berechnen","te":"A","lv":3,"q":"Berechnen Sie den Flächeninhalt des Dreiecks mit $A(1\\,|\\,0\\,|\\,0)$, $B(0\\,|\\,2\\,|\\,0)$, $C(0\\,|\\,0\\,|\\,2)$ (drei Nachkommastellen).","v":2.449,"tol":0.002,"u":"FE","h":"Winkel bei $A$ mit dem Skalarprodukt, dann $A_\\Delta=\\frac{1}{2}\\cdot|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|\\cdot\\sin\\varphi$.","e":"$\\overrightarrow{AB}=\\begin{pmatrix}-1\\\\2\\\\0\\end{pmatrix}$, $\\overrightarrow{AC}=\\begin{pmatrix}-1\\\\0\\\\2\\end{pmatrix}$. $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1$, $|\\overrightarrow{AB}|=|\\overrightarrow{AC}|=\\sqrt{5}$. $\\cos\\varphi=\\frac{1}{5}$, $\\sin\\varphi=\\frac{\\sqrt{24}}{5}$. $A_\\Delta=\\frac{1}{2}\\cdot5\\cdot\\frac{\\sqrt{24}}{5}=\\sqrt{6}\\approx2{,}449$.","p":"Faktor $\\frac{1}{2}$ beim Dreieck nicht vergessen. $\\sin\\varphi=\\sqrt{1-\\cos^{2}\\varphi}$."},{"id":"g18","a":"geo","t":"match","tg":"Methoden","op":"Zuordnen","te":"A","lv":1,"q":"Ordnen Sie jeder Aufgabe den passenden Rechenweg zu.","L":["Abstand Punkt–Ebene","Winkel zwischen zwei Vektoren","Schnittpunkt Gerade–Ebene","Orthogonalität prüfen"],"R":["Skalarprodukt gleich 0 prüfen","Geradengleichung in die Ebenengleichung einsetzen und $r$ bestimmen","Formel mit Betrag des Normalenvektors (Hesse)","$\\cos\\varphi=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}$"],"m":[2,3,1,0],"h":"Welche Formel gehört zu welcher Größe?","e":"Abstand: Hesse’sche Formel. Winkel: $\\cos\\varphi$ mit Skalarprodukt. Schnittpunkt: einsetzen. Orthogonal: Skalarprodukt 0.","p":""},{"id":"g19","a":"geo","t":"num","tg":"LGS","op":"Bestimmen","te":"A","lv":2,"q":"Lösen Sie das LGS: I $x+y+z=6$, II $2x-y+z=3$, III $x+2y-z=2$. Geben Sie $z$ an.","v":3,"tol":0.0001,"h":"Löse I nach $z$ auf und setze in II und III ein.","e":"$z=6-x-y$. In II: $x-2y=-3$. In III: $2x+3y=8$. Daraus $y=2$, $x=1$, $z=3$. Probe in II und III stimmt.","p":"Die Probe in allen Gleichungen bringt Sicherheit.","gg":"CAS: `Löse({x+y+z=6, 2x-y+z=3, x+2y-z=2}, {x,y,z})`. Alternativ als Matrix: `m1:={{1,1,1,6},{2,-1,1,3},{1,2,-1,2}}`, dann `Treppennormalform(m1)`. In der letzten Spalte stehen die Lösungen."},{"id":"s01","a":"sto","t":"mc","tg":"Binomialverteilung","op":"Bestimmen","te":"A","lv":1,"q":"$X$ ist binomialverteilt mit $n=50$ und $p=0{,}2$. Bestimmen Sie den Erwartungswert.","o":["$10$","$5$","$40$","$7{,}5$"],"c":0,"h":"$\\mu=n\\cdot p$.","e":"$\\mu=50\\cdot0{,}2=10$.","p":""},{"id":"s03","a":"sto","t":"mc","tg":"Bedingte Wahrscheinlichkeit","op":"Bestimmen","te":"A","lv":1,"q":"Es gilt $P(A)=0{,}4$ und $P(A\\cap B)=0{,}1$. Bestimmen Sie $P_A(B)$.","o":["$0{,}25$","$0{,}04$","$0{,}5$","$0{,}1$"],"c":0,"h":"$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.","e":"$\\dfrac{0{,}1}{0{,}4}=0{,}25$.","p":"Durch das richtige Ereignis teilen: Die Bedingung steht unten."},{"id":"s04","a":"sto","t":"mc","tg":"Normalverteilung","op":"Angeben","te":"A","lv":1,"q":"$X$ ist normalverteilt mit $\\mu=100$ und $\\sigma=10$. Welcher Wert passt etwa zu $P(90\\leq X\\leq110)$?","o":["$68\\,\\%$","$95\\,\\%$","$50\\,\\%$","$34\\,\\%$"],"c":0,"h":"Das Intervall ist $\\mu\\pm\\sigma$.","e":"Nach der $\\sigma$-Regel liegen etwa $68\\,\\%$ der Werte im Intervall $\\mu\\pm\\sigma$.","p":""},{"id":"s08","a":"sto","t":"num","tg":"Mehrstufige Zufallsexperimente","op":"Berechnen","te":"A","lv":1,"q":"Es gilt $P(A)=0{,}3$, $P(B)=0{,}5$ und $P(A\\cap B)=0{,}2$. Berechnen Sie $P(A\\cup B)$.","v":0.6,"tol":0.0001,"h":"Additionssatz: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$.","e":"$0{,}3+0{,}5-0{,}2=0{,}6$.","p":""},{"id":"s09","a":"sto","t":"num","tg":"Pfadregeln","op":"Berechnen","te":"A","lv":1,"q":"Eine Urne enthält 3 rote und 2 blaue Kugeln. Es wird zweimal ohne Zurücklegen gezogen. Berechnen Sie die Wahrscheinlichkeit für zwei rote Kugeln.","v":0.3,"tol":0.0001,"h":"Zweiter Zug: Es sind nur noch 4 Kugeln in der Urne.","e":"$P=\\dfrac{3}{5}\\cdot\\dfrac{2}{4}=\\dfrac{6}{20}=0{,}3$.","p":"Beim Ziehen ohne Zurücklegen ändern sich Nenner und Zähler."},{"id":"s12","a":"sto","t":"num","tg":"Kenngrößen","op":"Berechnen","te":"A","lv":1,"q":"Eine Zufallsgröße $X$ nimmt die Werte 0, 1, 2 mit den Wahrscheinlichkeiten $0{,}5$; $0{,}3$; $0{,}2$ an. Berechnen Sie den Erwartungswert.","v":0.7,"tol":0.0001,"h":"$E(X)=\\sum x_i\\cdot P(x_i)$.","e":"$E(X)=0\\cdot0{,}5+1\\cdot0{,}3+2\\cdot0{,}2=0{,}7$.","p":"","g":{"k":"bars","v":[[0,0.5],[1,0.3],[2,0.2]],"cap":"Wahrscheinlichkeitsverteilung von $X$"}},{"id":"s18","a":"sto","t":"mc","tg":"Histogramme","op":"Begründen","te":"A","lv":1,"q":"Für welche Trefferwahrscheinlichkeit $p$ ist das Histogramm einer Binomialverteilung $B(n;p)$ symmetrisch?","o":["$p=0{,}5$","$p=0{,}1$","$p=0{,}25$","für jedes $p$"],"c":0,"h":"Symmetrie heißt: Treffer und Nichttreffer sind gleich wahrscheinlich.","e":"Bei $p=0{,}5$ gilt $P(X=k)=P(X=n-k)$. Bei anderen $p$ ist das Histogramm schief.","p":"","g":{"k":"bars","n":12,"p":0.5,"cap":"Histogramm von $B(12;\\,0{,}5)$"}},{"id":"s22","a":"sto","t":"reason","tg":"Unabhängigkeit","op":"Beurteilen","te":"A","lv":2,"q":"Beurteilen Sie die Aussage: „Die Ereignisse $A$ und $B$ mit $P(A)=0{,}5$, $P(B)=0{,}4$ und $P(A\\cap B)=0{,}2$ sind stochastisch unabhängig.“","mod":"Unabhängig heißt $P(A\\cap B)=P(A)\\cdot P(B)$. Hier gilt $P(A)\\cdot P(B)=0{,}5\\cdot0{,}4=0{,}2=P(A\\cap B)$. Die Bedingung ist erfüllt. Die Aussage ist richtig.","cr":[["Definition der Unabhängigkeit genannt",1],["Produkt $0{,}5\\cdot0{,}4=0{,}2$ berechnet",1],["Urteil: Aussage ist richtig, mit Bezug auf die Rechnung",1]],"h":"Es gibt eine Produktbedingung.","p":"„Beurteilen“ verlangt ein klares Urteil und die Begründung dazu."},{"id":"s24","a":"sto","t":"num","tg":"Binomialkoeffizient","op":"Berechnen","te":"A","lv":1,"q":"Berechnen Sie den Binomialkoeffizienten $\\dbinom{6}{2}$.","v":15,"tol":0.0001,"h":"$\\dbinom{n}{k}=\\dfrac{n!}{k!\\cdot(n-k)!}$.","e":"$\\dbinom{6}{2}=\\dfrac{6\\cdot5}{2\\cdot1}=15$.","p":"","gg":"`nCr(6, 2)`."},{"id":"s27","a":"sto","t":"num","tg":"σ-Regeln","op":"Bestimmen","te":"A","lv":2,"q":"$X$ ist binomialverteilt mit $n=400$ und $p=0{,}5$. Bestimmen Sie die obere Grenze des $2\\sigma$-Intervalls um $\\mu$.","v":220,"tol":0.0001,"h":"Erst $\\mu$ und $\\sigma$ bestimmen.","e":"$\\mu=200$, $\\sigma=\\sqrt{400\\cdot0{,}5\\cdot0{,}5}=10$. Obere Grenze: $200+2\\cdot10=220$.","p":""},{"id":"s33","a":"sto","t":"num","tg":"Baumdiagramm","op":"Berechnen","te":"A","lv":2,"q":"Für die Ereignisse $A$ und $B$ gilt das abgebildete Baumdiagramm. Berechnen Sie $P(B)$.","v":0.5,"tol":0.0001,"h":"Welche beiden Pfade enden bei $B$?","e":"$P(B)=0{,}6\\cdot0{,}7+0{,}4\\cdot0{,}2=0{,}42+0{,}08=0{,}5$.","p":"Beide Pfade zu $B$ addieren, nicht nur den ersten.","g":{"k":"tree","L1":[["A",0.6],["Ā",0.4]],"L2":[[["B",0.7],["B̄",0.3]],[["B",0.2],["B̄",0.8]]],"cap":"Baumdiagramm mit den Ereignissen $A$ und $B$"}},{"id":"s43","a":"sto","t":"mc","tg":"Simulation","op":"Angeben","te":"B","lv":2,"q":"In GeoGebra sollen 20 Würfe eines fairen Würfels simuliert werden. Welcher Befehl erzeugt die Liste der Augenzahlen?","o":["Folge(Zufallszahl(1, 6), i, 1, 20)","Zufallszahl(1, 20)","Folge(Zufallszahl(1, 20), i, 1, 6)","Zufallszahl(6, 20)"],"c":0,"h":"Jeder Wurf ist eine Zufallszahl zwischen 1 und 6. Die Liste soll 20 Einträge haben.","e":"`Zufallszahl(1, 6)` liefert eine ganzzahlige Zufallszahl von 1 bis 6. `Folge(…, i, 1, 20)` wiederholt das 20-mal. Mit `ZähleWenn(x==6, Liste)` zählst du die Sechsen.","p":"Die Grenzen von `Zufallszahl` sind einschließlich. Bei einem Würfel also 1 und 6."}];
+var K=[];
+var KLOCK=[{"id":"k1","a":"ana","te":"A","title":"Analysis ohne Hilfsmittel","pts":10,"min":20,"lock":true},{"id":"k2","a":"geo","te":"A","title":"Geometrie ohne Hilfsmittel","pts":10,"min":20,"lock":true},{"id":"k3","a":"sto","te":"A","title":"Stochastik ohne Hilfsmittel","pts":10,"min":20,"lock":true},{"id":"k4","a":"ana","te":"B","title":"Analysis mit Hilfsmittel: Medikament","pts":15,"min":45,"lock":true},{"id":"k5","a":"geo","te":"B","title":"Geometrie mit Hilfsmittel: Pyramide","pts":15,"min":45,"lock":true},{"id":"k6","a":"sto","te":"B","title":"Stochastik mit Hilfsmittel: Bauteile","pts":15,"min":45,"lock":true},{"id":"k7","a":"ana","te":"A","title":"Analysis ohne Hilfsmittel: Ganzrationale Funktion","pts":10,"min":20,"lock":true},{"id":"k8","a":"ana","te":"A","title":"Analysis ohne Hilfsmittel: Produkt mit e-Funktion","pts":10,"min":20,"lock":true},{"id":"k9","a":"ana","te":"A","title":"Analysis ohne Hilfsmittel: Symmetrie und Tangente","pts":10,"min":20,"lock":true},{"id":"k10","a":"geo","te":"A","title":"Geometrie ohne Hilfsmittel: Rechtwinkliges Dreieck","pts":10,"min":20,"lock":true},{"id":"k11","a":"geo","te":"A","title":"Geometrie ohne Hilfsmittel: Ebene, Abstand, Gerade","pts":10,"min":20,"lock":true},{"id":"k12","a":"geo","te":"A","title":"Geometrie ohne Hilfsmittel: Zwei Geraden","pts":10,"min":20,"lock":true},{"id":"k13","a":"sto","te":"A","title":"Stochastik ohne Hilfsmittel: Urne ohne Zurücklegen","pts":10,"min":20,"lock":true},{"id":"k14","a":"sto","te":"A","title":"Stochastik ohne Hilfsmittel: Elfmeterschießen","pts":10,"min":20,"lock":true},{"id":"k15","a":"sto","te":"A","title":"Stochastik ohne Hilfsmittel: Vierfeldertafel","pts":10,"min":20,"lock":true},{"id":"k16","a":"ana","te":"B","title":"Analysis mit Hilfsmittel: Zufluss in einen Teich","pts":15,"min":45,"lock":true},{"id":"k17","a":"ana","te":"B","title":"Analysis mit Hilfsmittel: Funktionenschar mit Ortskurve","pts":15,"min":45,"lock":true},{"id":"k18","a":"ana","te":"B","title":"Analysis mit Hilfsmittel: Gezeiten","pts":15,"min":45,"lock":true},{"id":"k19","a":"geo","te":"B","title":"Geometrie mit Hilfsmittel: Haus mit Satteldach","pts":15,"min":45,"lock":true},{"id":"k20","a":"geo","te":"B","title":"Geometrie mit Hilfsmittel: Flugbahnen","pts":15,"min":45,"lock":true},{"id":"k21","a":"geo","te":"B","title":"Geometrie mit Hilfsmittel: Ebenenschar","pts":15,"min":45,"lock":true},{"id":"k22","a":"sto","te":"B","title":"Stochastik mit Hilfsmittel: Retouren im Onlinehandel","pts":15,"min":45,"lock":true},{"id":"k23","a":"sto","te":"B","title":"Stochastik mit Hilfsmittel: Müslipackungen","pts":15,"min":45,"lock":true},{"id":"k24","a":"sto","te":"B","title":"Stochastik mit Hilfsmittel: Zwei Maschinen","pts":15,"min":45,"lock":true}];
+var CARDS=[];
+var OPS=[["angeben, nennen","Ergebnis oder Aussage ohne Begründung und ohne Rechenweg.","Das richtige Ergebnis bringt die Punkte. Lange Texte kosten nur Zeit."],["berechnen","Ergebnis aus Zahlen, Termen oder Gleichungen durch Rechnung gewinnen.","Der Rechenweg gehört dazu: Ansatz, Einsetzen, Ergebnis. Nur das Ergebnis reicht nicht."],["bestimmen, ermitteln","Ein Ergebnis finden, rechnerisch oder grafisch. Der Weg darf frei gewählt werden.","Der Weg muss nachvollziehbar sein, auch wenn du ein Hilfsmittel benutzt."],["zeigen, nachweisen","Eine gegebene Aussage durch logische Schritte bestätigen. Das Ergebnis steht schon da.","Jeden Schritt aufschreiben. Eine Rechnung, die zufällig aufgeht, ohne Herleitung gibt keine Punkte."],["begründen","Du erklärst, warum eine Aussage stimmt. Dazu nennst du eine Regel, eine Eigenschaft oder eine Rechnung und ziehst daraus den Schluss.","Schreibe ganze Sätze und nenne, worauf du dich stützt. Beispiel: Warum hat die Funktion e hoch x keine Nullstelle? Antwort: Der Funktionswert ist immer positiv. Deshalb ist er nie null. Zu wenig ist „Das sieht man am Graphen.“ oder eine Aussage ohne Schluss."],["beurteilen","Zu einer Aussage ein begründetes eigenes Urteil bilden.","Urteil nennen und mit Kriterien oder Rechnung belegen."],["untersuchen","Eigenschaften oder Zusammenhänge systematisch prüfen.","Alle gefragten Eigenschaften abarbeiten und jeweils ein Ergebnis nennen."],["interpretieren, deuten","Ein Ergebnis im Sachzusammenhang mit Einheit und Bedeutung erklären.","Den Bezug zur Aufgabe herstellen: Was bedeutet die Zahl hier?"],["beschreiben","Sachverhalte oder Vorgehen in eigenen Worten und mit Fachsprache darstellen.","Vollständig und geordnet formulieren, ohne zu bewerten."]];
+var OPEXP={};(function(){var m={"Angeben":0,"Berechnen":1,"Bestimmen":2,"Zeigen":3,"Begründen":4,"Beurteilen":5,"Untersuchen":6,"Interpretieren":7,"Beschreiben":8,"Zuordnen":0};for(var k in m){OPEXP[k]=OPS[m[k]]}})();
+/*GENCORE*/
+/* Aufgaben-Generator: Vorlagen mit Zufallsparametern. Jede Vorlage rechnet die Lösung
+   in geschlossener Form und prüft sie zusätzlich numerisch (chk). Im Test müssen beide übereinstimmen. */
+var GEN=[],GR=String.raw;
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pk(a){return a[Math.floor(Math.random()*a.length)]}
+function nz(a,b){var x;do{x=ri(a,b)}while(!x);return x}
+function rd(x,d){var m=Math.pow(10,d);var r=Math.round(x*m)/m;return Math.abs(r)<1e-12?0:r}
+function N(x,d){x=rd(x,d==null?8:d);var s=d==null?String(x):x.toFixed(d);if(s.indexOf("e")>=0)s=x.toFixed(8);return s.replace(".","{,}")}
+function W(x,d){return x<0?"("+N(x,d)+")":N(x,d)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function FR(n,d){var g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?String(n):(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}"}
+function SG(x){return x<0?"-":"+"}
+function AB(x){return Math.abs(x)}
+function poly(cs,v){v=v||"x";var n=cs.length-1,s="";cs.forEach(function(c,i){var e=n-i;if(!c)return;var ab=Math.abs(c),m=(ab===1&&e>0)?"":N(ab),xs=e===0?"":(e===1?v:v+"^{"+e+"}");s+=(c<0?"-":(s?"+":""))+m+xs});return s||"0"}
+function pj(cs){var n=cs.length-1;return cs.map(function(c,i){return "("+c+")*x**"+(n-i)}).join("+")}
+function pv(cs,x){var r=0;cs.forEach(function(c){r=r*x+c});return r}
+function pd(cs){var n=cs.length-1,r=[];for(var i=0;i<n;i++)r.push(cs[i]*(n-i));return r}
+function lin(a,b,v){v=v||"x";return poly([a,b],v)}
+function V3(a,b,c){return "\\begin{pmatrix}"+a+"\\\\"+b+"\\\\"+c+"\\end{pmatrix}"}
+function PT(n,a,b,c){return n+"("+a+"\\,|\\,"+b+"\\,|\\,"+c+")"}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function len(a){return Math.sqrt(dot(a,a))}
+function vadd(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
+function vsub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function vmul(k,a){return [k*a[0],k*a[1],k*a[2]]}
+function vtx(a){return V3(a[0],a[1],a[2])}
+function ptx(n,a){return PT(n,a[0],a[1],a[2])}
+function sperm(v){var p=pk([[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]);return {p:p,s:[pk([1,-1]),pk([1,-1]),pk([1,-1])]}}
+function sapply(m,v){return [m.s[0]*v[m.p[0]],m.s[1]*v[m.p[1]],m.s[2]*v[m.p[2]]]}
+/* numerische Kontrollwerkzeuge (unabhängig von den Formeln der Vorlagen) */
+function integ(f,a,b){var n=4000,h=(b-a)/n,s=f(a)+f(b);for(var i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3}
+function dif(f,x){var h=1e-5;return(f(x+h)-f(x-h))/(2*h)}
+function bis(f,a,b){var fa=f(a);for(var i=0;i<200;i++){var m=(a+b)/2,fm=f(m);if((fa<0)===(fm<0)){a=m;fa=fm}else b=m}return (a+b)/2}
+function argext(f,a,b,mx){var best=a,bv=f(a),n=20000;for(var i=1;i<=n;i++){var x=a+(b-a)*i/n,y=f(x);if(mx?y>bv:y<bv){bv=y;best=x}}return best}
+function binDP(n,p){var d=[1],i,k;for(i=0;i<n;i++){var e=[];for(k=0;k<=d.length;k++)e[k]=(k<d.length?d[k]*(1-p):0)+(k>0?d[k-1]*p:0);d=e}return d}
+function cdfDP(d,a,b){var s=0;for(var k=Math.max(0,a);k<=Math.min(d.length-1,b);k++)s+=d[k];return s}
+function erfc(x){var z=Math.abs(x),t=1/(1+.5*z),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r}
+function Phi(z){return .5*erfc(-z/Math.SQRT2)}
+function PhiNum(z){return .5+integ(function(t){return Math.exp(-t*t/2)/Math.sqrt(2*Math.PI)},0,z)}
+function nrm(mu,s,a,b){return Phi((b-mu)/s)-Phi((a-mu)/s)}
+function nrmNum(mu,s,a,b){return integ(function(x){return Math.exp(-.5*Math.pow((x-mu)/s,2))/(s*Math.sqrt(2*Math.PI))},a,b)}
+function ytop(v){return v}
+function yrange(fn,a,b,incl0){var mn=1e9,mx=-1e9,i;for(i=0;i<=120;i++){var y=fn(a+(b-a)*i/120);if(isFinite(y)){mn=Math.min(mn,y);mx=Math.max(mx,y)}}if(incl0!==false){mn=Math.min(mn,0);mx=Math.max(mx,0)}var pd2=(mx-mn)*.12||1;return [mn-pd2,mx+pd2]}
+function num(raw,d,o){o=o||{};d=d==null?4:d;return {v:rd(raw,d),tol:d===0?0.0001:0.6*Math.pow(10,-d),_raw:raw,_d:d}}
+function T(id,a,tg,te,lv,op,mk){GEN.push({id:id,a:a,tg:tg,te:te,lv:lv,op:op,mk:mk})}
+function genTask(tp){
+  var t=tp.mk();t.a=tp.a;t.tg=tp.tg;t.te=t.te||tp.te;t.lv=t.lv||tp.lv;t.op=t.op||tp.op;
+  t.t=t.o?"mc":"num";t.id="z:"+tp.id+":"+Math.floor(Math.random()*1e9).toString(36);t.gen=1;
+  if(t.o){var r=t.o.slice(),cs=t.o[t.c];t.o=r}
+  return t}
+function genFilter(f){return GEN.filter(function(g){return(!f.a||g.a===f.a)&&(!f.tg||g.tg===f.tg)&&(!f.te||g.te===f.te)&&(!f.lv||String(g.lv)===f.lv)})}
+function genList(f,k){var out=[],ts=genFilter(f);ts.forEach(function(tp){for(var i=0;i<k;i++)out.push(genTask(tp))});return out}
+function genTags(){var m={ana:[],geo:[],sto:[]};GEN.forEach(function(g){if(m[g.a].indexOf(g.tg)<0)m[g.a].push(g.tg)});return m}
+function NP(x,d){return N(x,d).replace("{,}",",")}
+function KX(k){return k===1?"x":k===-1?"-x":N(k)+"x"}
+function XM(p){return p>0?"(x-"+p+")":p<0?"(x+"+(-p)+")":"x"}
+function AP(x,d){var r=rd(x,d);return (Math.abs(r-x)<1e-9?"=":"\\approx ")+N(r)}
+function N4(x){return N(rd(x,4))}
+function lastRoot(fn,a,b){var st=.005,x=b;while(x>a){if(fn(x)*fn(x-st)<=0){var lo=x-st,hi=x;for(var i=0;i<100;i++){var m=(lo+hi)/2;if(fn(lo)*fn(m)<=0)hi=m;else lo=m}return (lo+hi)/2}x-=st}return NaN}
+function yr2(fns,a,b,pad){var mn=0,mx=0,i;fns.forEach(function(f){for(i=0;i<=120;i++){var y=f(a+(b-a)*i/120);if(isFinite(y)){mn=Math.min(mn,y);mx=Math.max(mx,y)}}});var p=(mx-mn)*(pad==null?.12:pad)||1;return [mn-p,mx+p]}
+function fr2(n,d,mon,first){var g=gcd(n,d);var a=n/g,b=d/g;if(!a)return"";var s=(a<0?"-":(first?"":"+"));var m=Math.abs(a)===1&&b===1?"":(b===1?String(Math.abs(a)):"\\frac{"+Math.abs(a)+"}{"+b+"}");return s+m+mon}
+function ev(cs,x0){var n=cs.length-1,s="";cs.forEach(function(c,i){var e=n-i;if(!c)return;var ab=Math.abs(c),base=x0<0?"("+x0+")":String(x0),t;
+  if(e===0)t=String(ab);else{t=(ab===1?"":ab+"\\cdot")+base+(e>1?"^{"+e+"}":"")}
+  s+=(c<0?"-":(s?"+":""))+t});return s||"0"}
+
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var fmt=tx;
+function md(s){return fmt(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>")}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fnum(v){return String(v).replace(".",",")}
+
+/* ---------- Zustand ---------- */
+var EXP=(typeof EXPORT_BUILD!=="undefined"&&EXPORT_BUILD===true);
+var PROB=(typeof PRO_BUILD!=="undefined"&&PRO_BUILD===true);
+var PCFG=(typeof PRO_CONFIG!=="undefined"&&PRO_CONFIG)||{};
+var KL=(typeof KLOCK!=="undefined")?KLOCK:[];
+var PKEY="abipro27",PRO={on:!PROB,code:"",v:""};
+var KEY=PROB?"lk27pro":"lk27v2",STEP=[0,1,3,7,14];
+function def(){return{v:2,t:0,box:{},hist:[],days:{},rounds:{},rg:1,exam:null,abi:"",goal:8,aim:"",klaus:[],run:null}}
+var RSIZE=4;
+function lim(){return PROB&&!PRO.on}
+function rg(){return lim()?1:Math.max(1,+S.rg||1)}
+function roundsOn(d){return (S.rounds&&S.rounds[d])||0}
+var S=def();
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v===2)S=o}}catch(e){}
+function lsSet(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var pushT=null;
+function save(){S.t=Date.now();lsSet();if(C.ref){clearTimeout(pushT);pushT=setTimeout(push,2500)}}
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function daysTo(str){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(str||"");if(!m)return null;return Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5)-today()}
+function dstr(day){return new Date(day*864e5).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"})}
+
+/* ---------- Cloud (optional) ---------- */
+var C={db:null,user:null,sample:null,uid:null,ref:null,sync:"local"};
+function push(){if(!C.ref)return;C.ref.set({json:JSON.stringify(S),t:S.t}).then(function(){C.sync="cloud";chip()}).catch(function(){C.sync="err";chip()})}
+function chip(){var el=$("#sync");if(!el)return;el.className="sync"+(C.sync==="cloud"?" on":"");el.textContent=C.sync==="cloud"?"in der Cloud gesichert":C.sync==="err"?"Cloud-Sicherung nicht möglich":"nur auf diesem Gerät"}
+function safeRender(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$("#v")&&$("#v").contains(a))return;if(U.run&&(U.tab==="heute"||U.tab==="ueben"))return;render(true)}
+function initCloud(){
+  if(EXP)return;
+  if(!window.claude||!claude.use)return;
+  claude.use("sample").then(function(s){if(s){C.sample=s;if(U.tab==="tutor")safeRender();try{s.limits().then(function(l){C.img=!!(l&&l.images);if(C.img&&(U.tab==="tutor"||U.tab==="klausur"))safeRender()}).catch(function(){})}catch(e){}}}).catch(function(){});
+  claude.use("user").then(function(u){if(!u)return;C.user=u;
+    return u.id().then(function(id){C.uid=id;connect()})}).catch(function(){});
+  claude.use("db").then(function(db){if(!db)return;C.db=db;
+    connect()}).catch(function(){});
+}
+function connect(){
+  if(!C.db||!C.uid||C.ref)return;
+  var ref=C.db.collection("data/users/"+C.uid).doc("progress");
+  ref.get().then(function(snap){
+    C.ref=ref;
+    if(snap.exists){var r=snap.data();if(r&&r.json){try{var o=JSON.parse(r.json);if(o&&o.v===2&&(o.t||0)>(S.t||0)){S=o;lsSet();render(true)}}catch(e){}}}
+    C.sync="cloud";chip();if((S.t||0)>0)push();
+  }).catch(function(){C.sync="err";chip()});
+}
+
+/* ---------- Aufgabenpool & Wiederholung ---------- */
+function pool(){return Q}
+function genOn(){return U.f.mode==="gen"}
+function tagsByArea(){if(genOn()){var gt=genTags();for(var gk in gt)gt[gk].sort();return gt}var m={ana:[],geo:[],sto:[]};pool().forEach(function(t){if(m[t.a]&&m[t.a].indexOf(t.tg)<0)m[t.a].push(t.tg)});for(var k in m)m[k].sort();return m}
+function allTags(){var m=tagsByArea();return m.ana.concat(m.geo,m.sto).filter(function(x,i,a){return a.indexOf(x)===i})}
+function examBoost(t){var ex=S.exam;if(!ex)return 1;var hit=(ex.topics&&ex.topics.indexOf(t.tg)>=0);if(!hit)return 1;var dd=ex.date?daysTo(ex.date):null;return dd!==null&&dd<0?1.3:(dd!==null&&dd<=14?4:2.5)}
+function weight(t){var e=S.box[t.id],td=today(),w;if(!e)w=1;else if(e.due<=td)w=2+Math.min(3,(td-e.due)*.3)+(e.w||0)*.4;else w=.05;return w*examBoost(t)}
+function pickN(n,list){
+  var arr=(list||pool()).map(function(t){return{t:t,w:weight(t)*(.6+Math.random()*.8)}});
+  arr.sort(function(a,b){return b.w-a.w});
+  var out=[],cap={ana:0,geo:0,sto:0},lim=Math.ceil(n/2),i;
+  for(i=0;i<arr.length&&out.length<n;i++){var a=arr[i].t.a;if(cap[a]<lim){out.push(arr[i].t);cap[a]++}}
+  for(i=0;i<arr.length&&out.length<n;i++){if(out.indexOf(arr[i].t)<0)out.push(arr[i].t)}
+  return shuffle(out)}
+function record(t,ok,hint,et){
+  var td=today(),e=S.box[t.id]||{b:0,due:td,n:0,w:0};e.n++;
+  if(ok){if(!hint)e.b=Math.min(4,e.b+1);e.due=td+STEP[e.b];if(hint&&e.due<=td)e.due=td+1}else{e.b=0;e.due=td;e.w=(e.w||0)+1}
+  if(!t.gen)S.box[t.id]=e;
+  S.days[td]=(S.days[td]||0)+1;
+  S.hist.push({i:t.gen?t.id.split(":").slice(0,2).join(":"):t.id,ok:ok?1:0,d:td,a:t.a,g:t.tg,x:et||""});
+  if(S.hist.length>600)S.hist=S.hist.slice(-600);
+  save()}
+function streak(){var d=today();if(!S.days[d])d--;var n=0;while(S.days[d]>0){n++;d--}return n}
+function topicStats(){var m={};S.hist.forEach(function(h){var k=h.g||"?";var x=m[k]||(m[k]={g:k,a:h.a,n:0,ok:0});x.n++;x.ok+=h.ok});var r=[];for(var k in m)r.push(m[k]);r.forEach(function(x){x.r=x.ok/x.n});return r}
+function weakTopics(minN){return topicStats().filter(function(x){return x.g!=="Klausur"&&x.n>=minN&&x.r<.75}).sort(function(a,b){return a.r-b.r||b.n-a.n})}
+function parseNum(s){
+  s=String(s).trim().replace(/\s+/g,"").replace(/[−–]/g,"-").replace(/[A-Za-zäöüÄÖÜ²³°%€]+$/,"");
+  var f=/^(-?[\d.,]+)\/(-?[\d.,]+)$/.exec(s);
+  function n(x){return parseFloat(x.replace(",","."))}
+  if(f){var b=n(f[2]);return b?n(f[1])/b:NaN}
+  if(!/^-?[\d.,]+$/.test(s))return NaN;return n(s)}
+
+/* ---------- UI-Zustand ---------- */
+var U={pro:{code:"",busy:false,msg:""},tab:"heute",run:null,cur:null,f:{a:"",tg:"",te:"",lv:"",mode:"mix"},wk:"karten",kq:"",oq:null,kl:{stage:"pick",mins:{}},tut:[],tbusy:false,tin:"",del:{},note:"",timer:null,abort:null};
+var TABS=[["heute","Heute",'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'],["ueben","Üben",'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>'],["klausur","Klausur",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>'],["plan","Plan",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],["wissen","Wissen",'<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3V4zM5 17a3 3 0 013-3h10"/>'],["tutor","Tutor",'<path d="M4 5h16v11H9l-5 4V5z"/>']];
+if(EXP)TABS=TABS.filter(function(t){return t[0]!=="tutor"});
+try{var hh=(location.hash||"").slice(1);if(TABS.some(function(t){return t[0]===hh}))U.tab=hh}catch(e){}
+
+function badges(t){
+  return '<span class="badge '+t.a+'">'+AREAS[t.a]+'</span><span class="badge gray">'+esc(t.tg)+'</span><span class="badge gray">Teil '+t.te+(t.te==="A"?" · ohne Hilfsmittel":" · mit Hilfsmittel")+'</span>'+(t.ks?'<span class="badge gray" title="Steht in eurem Kursbuch, aber nicht in den Abitur-Fokussierungen 2027">nur Kursklausur</span>':"")+(t.gen?'<span class="badge gray" title="Neu erzeugt, mit zufälligen Zahlen">Zufallsaufgabe</span>':"")}
+function opBox(op){var x=OPEXP[op];return x?'<div class="op"><b>Operator „'+esc(op)+'“:</b> '+md(x[1])+' '+md(x[2])+'</div>':""}
+
+/* ---------- Lauf (Aufgaben nacheinander) ---------- */
+function startRun(list,kind){
+  if(lim()&&kind!=="daily"){U.run=null;setTab("ueben");return}
+  if(lim()&&roundsOn(today())>=1){U.note="Deine Tagesrunde für heute ist geschafft. Weitere Runden gibt es mit Pro.";U.run=null;U.tab="heute";render();window.scrollTo(0,0);return}
+  if(!list.length){U.note="Dazu gibt es noch keine passenden Aufgaben.";render();return}
+  U.note="";U.run={q:list,i:0,ok:0,res:[],kind:kind,fin:false};initCur();render();window.scrollTo(0,0)}
+function initCur(){
+  var t=U.run.q[U.run.i],c={hint:false,done:false,ok:false,stage:0,val:null,x:"",err:""};
+  if(t.t==="mc")c.ord=shuffle(t.o.map(function(_,i){return i}));
+  if(t.t==="match")c.rord=shuffle(t.R.map(function(_,i){return i}));
+  U.cur=c}
+function finish(ok){
+  var t=U.run.q[U.run.i],c=U.cur;c.done=true;c.ok=ok;
+  var et=ok?"":(t.t==="err"&&t.et?t.et:"");c.x=et;
+  record(t,ok,c.hint,et);U.run.res.push({id:t.id,ok:ok,t:t});if(ok)U.run.ok++;render()}
+function taskBody(t,c){
+  var h="",i;
+  if(t.t==="mc"){
+    h=c.ord.map(function(i){var cls="opt";if(c.done){if(i===t.c)cls+=" ok";else if(c.val===i)cls+=" bad"}return '<button class="'+cls+'" data-a="mc" data-v="'+i+'"'+(c.done?" disabled":"")+'>'+fmt(t.o[i])+'</button>'}).join("")}
+  else if(t.t==="num"){
+    h='<div class="row"><input id="num" inputmode="decimal" autocomplete="off" placeholder="Ergebnis" aria-label="Ergebnis" value="'+esc(c.val||"")+'"'+(c.done?" readonly":"")+'>'+(t.u?'<span>'+esc(t.u)+'</span>':"")+(c.done?"":'<button class="btn" data-a="num">Prüfen</button>')+'</div><p class="sm mut">Dezimalkomma ist in Ordnung. Brüche wie 1/3 auch.</p>'+(c.err?'<p class="sm" style="color:var(--bad)">'+esc(c.err)+'</p>':"")}
+  else if(t.t==="err"){
+    h='<ol class="steps">'+t.s.map(function(s,i){var cls="opt";if(c.done){if(i===t.b)cls+=" ok";else if(c.val===i)cls+=" bad"}return '<li><button class="'+cls+'" data-a="err" data-v="'+i+'"'+(c.done?" disabled":"")+'>'+(i+1)+'. '+fmt(s)+'</button></li>'}).join("")+'</ol><p class="sm mut">Tippe auf den Schritt, in dem der erste Fehler steckt.</p>'}
+  else if(t.t==="match"){
+    var LT=function(j){return String.fromCharCode(65+c.rord.indexOf(j))};
+    h='<ol class="legend">'+c.rord.map(function(j,k){return '<li><b>'+String.fromCharCode(65+k)+'</b><span>'+fmt(t.R[j])+'</span></li>'}).join("")+'</ol><div class="match">'+t.L.map(function(l,i){
+      var sel=c.val?c.val[i]:"",ok=c.done&&+sel===t.m[i];
+      var opts='<option value="">–</option>'+c.rord.map(function(j,k){return '<option value="'+j+'"'+(String(sel)===String(j)?" selected":"")+'>'+String.fromCharCode(65+k)+'</option>'}).join("");
+      return '<div class="l">'+fmt(l)+'</div><select data-i="'+i+'" class="ms" aria-label="Zuordnung '+(i+1)+'"'+(c.done?" disabled":"")+'>'+opts+'</select>'+(c.done&&!ok?'<div class="sm" style="color:var(--bad)">Richtig: '+LT(t.m[i])+'</div>':c.done?'<div class="sm" style="color:var(--ok)">richtig</div>':"")}).join("")+'</div>'+(c.done?"":'<button class="btn" data-a="match">Prüfen</button>')+(c.err?'<p class="sm" style="color:var(--bad)">'+esc(c.err)+'</p>':"")}
+  else if(t.t==="reason"){
+    if(c.stage===0)h='<textarea id="rs" placeholder="Schreibe deine Begründung in ganzen Sätzen auf …" aria-label="Deine Begründung">'+esc(c.val||"")+'</textarea><div class="row" style="margin-top:8px"><button class="btn" data-a="rs1">Musterlösung ansehen</button></div><p class="sm mut">Erst selbst schreiben, dann vergleichen. Das trainiert genau das, was im Abitur Punkte bringt.</p>';
+    else{
+      h='<div class="note pre"><b>Deine Antwort:</b>\n'+esc(c.val||"(leer)")+'</div><div class="op pre"><b>Musterlösung:</b>\n'+fmt(t.mod)+'</div>';
+      if(c.stage===1)h+='<p><b>Bewerte dich ehrlich.</b> Hake nur an, was wirklich in deiner Antwort steht:</p>'+t.cr.map(function(x,i){return '<label class="inl"><input type="checkbox" class="cr" data-i="'+i+'"><span>'+fmt(x[0])+' <span class="mut">('+x[1]+' P.)</span></span></label>'}).join("")+'<button class="btn" data-a="rs2" style="margin-top:8px">Auswerten</button>';
+      else h+='<p class="sm mut">Deine Selbstbewertung: <b>'+c.got+' von '+c.max+' Punkten</b>.</p>'}}
+  return h}
+function fbHTML(t,c){
+  var h='<div class="fb '+(c.ok?"ok":"bad")+'"><h3>'+(c.ok?"Richtig!":"Nicht ganz.")+(c.hint?" (mit Tipp)":"")+'</h3>';
+  if(t.t==="num"&&!c.ok)h+='<p>Richtig ist <b>'+fnum(t.v)+'</b>'+(t.u?" "+esc(t.u):"")+'.</p>';
+  if(t.fx)h+='<p class="pre"><b>So wäre es richtig:</b> '+fmt(t.fx)+'</p>';
+  if(t.e)h+='<p class="pre">'+fmt(t.e)+'</p>';
+  h+='</div>';
+  if(t.p)h+='<div class="lose"><b>Hier gehen oft Punkte verloren:</b> '+fmt(t.p)+'</div>';
+  h+=opBox(t.op);
+  if(!c.ok){
+    var T=[["rechen","Rechenfehler"],["versteh","Verständnisfehler"],["notation","Notation"],["fluecht","Flüchtigkeit"]];
+    h+='<p class="sm"><b>Was war es?</b> '+(t.t==="err"?"":"(hilft deiner Fehlerstatistik) ")+'</p><div>'+T.map(function(x){return '<button class="chip'+(c.x===x[0]?" on":"")+'" data-a="et" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'}
+  return h}
+function vRun(){
+  var r=U.run;
+  if(r.fin)return vSummary();
+  var t=r.q[r.i],c=U.cur,last=r.i+1>=r.q.length;
+  var h='<div class="runbar"><span>Aufgabe '+(r.i+1)+' / '+r.q.length+'</span><div class="bar"><i style="width:'+Math.round(r.i/r.q.length*100)+'%"></i></div><button class="lnk" data-a="quit">Beenden</button></div>';
+  h+='<article class="card task a-'+t.a+'" data-id="'+t.id+'"><div>'+badges(t)+'<span class="badge">'+esc(t.op)+'</span></div><h2 class="q pre">'+md(t.q)+'</h2>'+gfx(t.g)+taskBody(t,c);
+  if(!c.done){
+    if(t.h)h+=c.hint?'<div class="hint"><b>Tipp:</b> '+fmt(t.h)+'</div>':'<div style="margin-top:10px"><button class="btn ghost sm" data-a="hint">Tipp anzeigen</button></div>';
+    h+=(t.op&&OPEXP[t.op]?'<details style="margin-top:12px"><summary>Was verlangt der Operator „'+esc(t.op)+'“?</summary><div class="body sm">'+esc(OPEXP[t.op][1])+' '+esc(OPEXP[t.op][2])+'</div></details>':"")}
+  else{
+    h+=fbHTML(t,c);
+    h+=corrHTML("u"+t.id,["ucorr","u"]);
+    h+='<div class="row" style="margin-top:14px"><button class="btn" data-a="next">'+(last?"Zum Ergebnis":"Weiter")+'</button>'+(C.sample?'<button class="btn alt" data-a="asktask">Tutor fragen</button>':"")+'</div>'}
+  return h+'</article>'}
+function vSummary(){
+  var r=U.run,pct=Math.round(r.ok/r.q.length*100),bad=r.res.filter(function(x){return!x.ok});
+  var h='<div class="card ruled"><h2>Geschafft!</h2><p class="score">'+r.ok+' / '+r.q.length+' richtig <span class="mut" style="font-size:1.4rem">('+pct+' %)</span></p>';
+  h+='<p>Serie: <b>'+streak()+'</b> '+(streak()===1?"Tag":"Tage")+'. '+(r.kind==="klt"?"Klausurtraining: Jede Runde mischt Wiederholungen und Zufallsaufgaben zu deinen Klausurthemen.":r.q[0]&&r.q[0].gen?"Zufallsaufgaben: Beim nächsten Mal gibt es neue Zahlen.":"Falsche Aufgaben kommen früher wieder, richtige in größeren Abständen.")+'</p>';
+  if(bad.length)h+='<p class="cap">Nochmal anschauen</p><ul>'+bad.map(function(x){return '<li><b>'+esc(x.t.tg)+'</b><div class="clamp">'+fmt(x.t.q)+'</div></li>'}).join("")+'</ul>';
+  h+='<div class="row" style="margin-top:12px">'+(lim()?'':'<button class="btn" data-a="again">Noch eine Runde</button>')+'<button class="btn ghost" data-a="quit">Zurück</button>'+(C.sample&&bad.length?'<button class="btn alt" data-a="asksum">Mit dem Tutor besprechen</button>':"")+'</div></div>';
+  return h}
+
+/* ---------- Heute ---------- */
+function vHeute(){
+  var td=today(),done=roundsOn(td),goal=rg(),p=Math.min(1,done/goal),st=streak(),P=pool();
+  var due=P.filter(function(t){var e=S.box[t.id];return e&&e.due<=td}).length,fresh=P.filter(function(t){return!S.box[t.id]}).length,safe=P.filter(function(t){var e=S.box[t.id];return e&&e.b>=3}).length;
+  var circ=2*Math.PI*32;
+  var h='<header class="top"><div><h1>'+(PROB?'Abi-Trainer <span class="hl">Mathe-LK NRW</span>':'Felix <span class="hl">Abi Assistent 2027</span>')+'</h1><div class="sub">'+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})+'</div></div><span class="sync" id="sync"></span></header>';
+  h+='<div class="card ruled"><div class="row"><div class="ring"><svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(circ*(1-p)).toFixed(1)+'"/></svg><b>'+done+'/'+goal+'</b></div><div style="flex:1;min-width:180px"><h2>Tagesrunde</h2><p class="sm mut" style="margin:2px 0 8px">'+RSIZE+' kurze Aufgaben aus allen Gebieten zählen als 1 Runde. Fällige und schwache Themen kommen zuerst.</p>'+(lim()&&done>=1?'<p class="sm"><b>Geschafft für heute.</b> Morgen gibt es die nächste Runde. Mehr Runden gibt es mit Pro.</p>':'<button class="btn" data-a="daily">'+(done>=goal?"Noch eine Runde":"Tagesrunde starten")+'</button>')+'</div></div>'+(U.note?'<p class="sm" style="color:var(--bad)">'+esc(U.note)+'</p>':"")+'</div>';
+  if(lim())h+=proCard(PRO_TXT);
+  h+='<div class="grid2"><div class="card"><div class="cap">Lernserie</div><div class="big"><svg class="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg> '+st+' '+(st===1?"Tag":"Tage")+'</div><div class="dots" style="margin-top:10px">';
+  for(var k=6;k>=0;k--){var d=td-k,wd=["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(d*864e5).getUTCDay()];h+='<div class="dot'+(S.days[d]>0?" on":"")+(k===0?" today":"")+'" title="'+dstr(d)+'">'+wd.charAt(0)+wd.charAt(1).toLowerCase()+'</div>'}
+  h+='</div></div><div class="card"><div class="cap">Gedächtnis</div><table><tr><td>Fällig</td><td><b>'+due+'</b></td></tr><tr><td>Neu</td><td><b>'+fresh+'</b></td></tr><tr><td>Sicher</td><td><b>'+safe+'</b></td></tr></table></div></div>';
+  var e=S.exam,ad=daysTo(S.abi);
+  h+='<div class="card"><div class="cap">Termine</div>';
+  if(e&&e.date&&daysTo(e.date)!==null&&daysTo(e.date)>=0){var dd=daysTo(e.date);h+='<p><b>'+esc(e.name||"Klausur")+'</b> in <b>'+dd+'</b> '+(dd===1?"Tag":"Tagen")+' ('+dstr(today()+dd)+')</p><div>'+(e.topics||[]).map(function(x){return '<span class="chip on">'+esc(x)+'</span>'}).join("")+'</div>'}
+  else h+='<p class="mut">Noch keine Klausur eingetragen. <button class="lnk" data-a="tab" data-v="plan">Klausur im Plan eintragen</button>, dann übt die Tagesrunde passend dazu.</p>';
+  if(ad!==null&&ad>=0)h+='<p>Abitur-Termin in <b>'+ad+'</b> Tagen (selbst eingetragen).</p>';
+  h+='</div>';
+  var w=weakTopics(2).slice(0,3);
+  if(w.length)h+='<div class="card"><div class="cap">Dein Fokus</div><p>Hier läuft es noch nicht rund:</p>'+w.map(function(x){return '<div class="row sb"><span><span class="badge '+x.a+'">'+AREAS[x.a]+'</span>'+esc(x.g)+' <span class="mut sm">('+Math.round(x.r*100)+' % von '+x.n+')</span></span><button class="btn alt sm" data-a="drill" data-v="'+esc(x.g)+'">Üben</button></div>'}).join("")+'</div>';
+  else if(!S.hist.length)h+='<div class="card"><p><b>Neu hier?</b> Starte die Tagesrunde. Nach ein paar Aufgaben zeigt dir die App, wo du stark und wo du noch unsicher bist.</p></div>';
+  return h}
+
+/* ---------- Üben ---------- */
+function filtered(){
+  var f=U.f;if(genOn())return genList(f,1);return pool().filter(function(t){
+    if(f.a&&t.a!==f.a)return false;if(f.tg&&t.tg!==f.tg)return false;if(f.te&&t.te!==f.te)return false;if(f.lv&&String(t.lv)!==f.lv)return false;
+    if(f.mode==="weak"){var e=S.box[t.id];if(!e||e.b>=3)return false}
+    if(f.mode==="new"&&S.box[t.id])return false;
+    return true})}
+function opt(v,l,sel){return '<option value="'+esc(v)+'"'+(String(sel)===String(v)?" selected":"")+'>'+esc(l)+'</option>'}
+/* ---------- Pro-Zugang ---------- */
+function injectPro(js){try{var el=document.createElement("script");el.text=js;document.head.appendChild(el);document.head.removeChild(el);return true}catch(e){return false}}
+function proStore(code,v,js){try{localStorage.setItem(PKEY,JSON.stringify({code:code,v:v,js:js}));return true}catch(e){return false}}
+function proFetch(code){return fetch(PCFG.api,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code:code})}).then(function(r){return r.json().then(function(j){return{st:r.status,j:j||{}}},function(){return{st:r.status,j:{}}})})}
+function proLoad(){if(!PROB)return;try{var raw=localStorage.getItem(PKEY);if(!raw)return;var o=JSON.parse(raw);if(o&&o.js&&injectPro(o.js)){PRO.on=true;PRO.code=o.code||"";PRO.v=o.v||""}}catch(e){}}
+function proRevalidate(){if(!PROB||!PRO.on||!PRO.code||!PCFG.api||navigator.onLine===false)return;
+  proFetch(PRO.code).then(function(res){
+    if(res.st===403||res.st===401){try{localStorage.removeItem(PKEY)}catch(e){}}
+    else if(res.st===200&&res.j.ok&&res.j.js&&res.j.v!==PRO.v){proStore(PRO.code,res.j.v,res.j.js)}}).catch(function(){})}
+function proUnlock(){var p=U.pro,code=(p.code||"").trim();
+  if(!code){p.msg="Gib zuerst deinen Zugangscode ein.";render(true);return}
+  if(!PCFG.api||/HIER/.test(PCFG.api)){p.msg="Diese App ist noch nicht eingerichtet (Server-Adresse fehlt).";render(true);return}
+  p.busy=true;p.msg="";render(true);
+  proFetch(code).then(function(res){p.busy=false;
+    if(res.st===200&&res.j.ok&&res.j.js){
+      if(!PRO.on&&!injectPro(res.j.js)){p.msg="Die Pro-Inhalte konnten nicht geladen werden. Versuche es noch einmal.";render(true);return}
+      var saved=proStore(code,res.j.v,res.j.js);PRO.on=true;PRO.code=code;PRO.v=res.j.v||"";
+      p.msg=saved?"":"Pro ist freigeschaltet, aber nur für diese Sitzung. Der Browser speichert nichts, gib den Code beim nächsten Mal erneut ein.";render(true);window.scrollTo(0,0)}
+    else{p.msg=res.st===403?"Dieser Code ist nicht gültig. Prüfe die Schreibweise.":"Der Server hat gerade ein Problem. Versuche es später noch einmal.";render(true)}})
+  .catch(function(){p.busy=false;p.msg="Keine Verbindung. Zum Freischalten brauchst du einmal Internet.";render(true)})}
+var PRO_TXT="Pro enthält: alle Aufgaben zum freien Üben, alle Übungsklausuren, Klausurtraining, Zufallsaufgaben mit immer neuen Zahlen, Formelkarten und beliebig viele Tagesrunden.";
+function vLocked(t){var T={ueben:["Üben","Freies Üben, Klausurtraining und Zufallsaufgaben"],wissen:["Wissen","Formelkarten und Operatoren"]}[t];
+  return '<header class="top"><div><h1>'+T[0]+'</h1><div class="sub">'+T[1]+'</div></div></header>'+proCard("Dieser Bereich gehört zum Pro-Paket. "+PRO_TXT)}
+function proCard(why){var p=U.pro;
+  return '<div class="card pro"><h3>Pro-Zugang</h3><p class="sm">'+esc(why)+'</p><label for="pcode">Zugangscode</label><input id="pcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="'+esc(p.code)+'" data-m="pro" data-k="code"><div class="row" style="margin-top:10px"><button class="btn" data-a="unlock"'+(p.busy?" disabled":"")+'>'+(p.busy?"Prüfe …":"Freischalten")+'</button>'+(PCFG.buy?'<a class="btn ghost" href="'+esc(PCFG.buy)+'" target="_blank" rel="noopener">Pro-Code holen</a>':"")+'</div>'+(p.msg?'<p class="sm" role="status" style="margin:8px 0 0">'+esc(p.msg)+'</p>':"")+'</div>'}
+
+function ktTopics(){return(S.exam&&S.exam.topics)||[]}
+function ktList(n){
+  var T=ktTopics(),bank=pool().filter(function(t){return T.indexOf(t.tg)>=0}),gens=GEN.filter(function(g){return T.indexOf(g.tg)>=0});
+  var nb=gens.length?Math.ceil(n/2):n,out=pickN(Math.min(nb,bank.length),bank),gl=[],pl=[];
+  while(out.length+gl.length<n&&gens.length){if(!pl.length)pl=shuffle(gens.slice());gl.push(genTask(pl.pop()))}
+  return shuffle(out.concat(gl))}
+function ktCard(){
+  if(!PRO.on)return proCard("Klausurtraining: Du übst genau die Themen deiner nächsten Klausur, gemischt mit Zufallsaufgaben. Das gehört zum Pro-Paket.");
+  var ex=S.exam,T=ktTopics(),h='<div class="card"><h3>Klausurtraining</h3>';
+  if(!T.length){return h+'<p class="mut">Hier übst du genau die Themen deiner nächsten Klausur. Trage dafür im Plan die Klausur ein und tippe die Themen an.</p><div class="row"><button class="btn" data-a="tab" data-v="plan">Im Plan Themen wählen</button></div></div>'}
+  var dd=ex&&ex.date?daysTo(ex.date):null,st={};topicStats().forEach(function(x){st[x.g]=x});
+  var nb=pool().filter(function(t){return T.indexOf(t.tg)>=0}).length,ng=GEN.filter(function(g){return T.indexOf(g.tg)>=0}).length;
+  h+='<p class="sm mut" style="margin:2px 0 8px">'+esc((ex&&ex.name)||"Nächste Klausur")+(dd===null?"":dd>0?" · in "+dd+(dd===1?" Tag":" Tagen"):dd===0?" · heute":" · Datum liegt in der Vergangenheit")+'</p>';
+  h+='<div>'+T.map(function(x){var s=st[x];return '<span class="chip on" style="cursor:default">'+esc(x)+(s&&s.n>=2?' · '+Math.round(s.r*100)+' %':'')+'</span>'}).join("")+'</div>';
+  h+='<p class="sm mut">'+nb+' Aufgaben und '+ng+' Zufallsaufgabentypen zu diesen Themen. Jede Runde mischt beides: fällige Wiederholungen und Aufgaben mit neuen Zahlen. Die Prozentzahl zeigt deine bisherige Trefferquote.</p>';
+  return h+'<div class="row sb"><button class="btn" data-a="klt"'+(nb+ng?"":" disabled")+'>Training starten (12 Aufgaben)</button><button class="btn ghost sm" data-a="tab" data-v="plan">Themen ändern</button></div></div>'}
+function vUeben(){
+  var f=U.f,m=tagsByArea(),tags=f.a?m[f.a]:allTags(),n=genOn()?genFilter(f).length:filtered().length;
+  var h='<header class="top"><div><h1>Üben</h1><div class="sub">Aufgaben nach Gebiet, Thema und Teil</div></div></header><div class="uben2">'+ktCard()+'<div class="card"><h3>Freies Üben</h3>';
+  h+='<label for="fa">Sachgebiet</label><select id="fa" data-f="a">'+opt("","Alle",f.a)+Object.keys(AREAS).map(function(k){return opt(k,AREAS[k],f.a)}).join("")+'</select>';
+  h+='<label for="ft">Thema</label><select id="ft" data-f="tg">'+opt("","Alle Themen",f.tg)+tags.map(function(x){return opt(x,x,f.tg)}).join("")+'</select>';
+  h+='<div style="margin-top:4px"><div><label for="fe">Prüfungsteil</label><select id="fe" data-f="te">'+opt("","Teil A und B",f.te)+opt("A","Teil A (ohne Hilfsmittel)",f.te)+opt("B","Teil B (mit Hilfsmittel)",f.te)+'</select></div></div>';
+  h+='<label for="fm">Auswahl</label><select id="fm" data-f="mode">'+opt("mix","Gemischt",f.mode)+opt("weak","Nur meine Schwächen",f.mode)+opt("new","Nur neue Aufgaben",f.mode)+(PRO.on?opt("gen","Zufallsaufgaben (immer neue Zahlen)",f.mode):'<option value="gen" disabled>Zufallsaufgaben (Pro)</option>')+'</select>'+(genOn()?'<p class="sm mut">Jede Runde bekommt neue Zahlen. Die Lösung wird passend dazu berechnet. Diese Aufgaben zählen für deine Themen-Statistik, kommen aber nicht in die Wiederholungs-Boxen.</p>':"");
+  h+='<div class="row sb" style="margin-top:14px"><span class="mut">'+(genOn()?n+' Aufgabentypen passen':n+' Aufgaben passen')+'</span><button class="btn" data-a="free"'+(n?"":" disabled")+'>Start (bis zu 10)</button></div>'+(U.note?'<p class="sm" style="color:var(--bad)">'+esc(U.note)+'</p>':"")+'<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="resetprog">'+(U.del.rp?"Wirklich zurücksetzen?":"Fortschritt zurücksetzen, alles neu rechnen")+'</button></div></div></div>';
+  h+='<p class="note">Aufgaben im Teil-B-Stil sind mit Hilfsmittel gedacht. Schreibe den Ansatz trotzdem auf.</p>';
+  return h}
+
+/* ---------- Klausur ---------- */
+function np(p){var t=[[95,15],[90,14],[85,13],[80,12],[75,11],[70,10],[65,9],[60,8],[55,7],[50,6],[45,5],[40,4],[33,3],[27,2],[20,1]];for(var i=0;i<t.length;i++)if(p>=t[i][0])return t[i][1];return 0}
+function kById(id){for(var i=0;i<K.length;i++)if(K[i].id===id)return K[i]}
+function mmss(s){var a=Math.abs(Math.round(s)),m=Math.floor(a/60),x=a%60;return (s<0?"+":"")+(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function tick(){var el=$("#tm");if(!el||!S.run)return;var rem=S.run.mins*60-(Date.now()-S.run.start)/1000;el.textContent=mmss(rem);el.className="tm"+(rem<300?" warn":"")}
+function vKlausur(){
+  var kl=U.kl;if(S.run&&kl.stage==="pick")kl.stage=S.run.end?"grade":"run";
+  var h='<header class="top"><div><h1>Klausur</h1><div class="sub">unter Echtzeit-Bedingungen, Feedback erst am Ende</div></div></header>';
+  if(kl.stage==="pick"){
+    h+='<p class="note">Die Aufgaben sind eigene Übungsklausuren im Stil der Abiturvorgaben, keine echten Abituraufgaben. Die Zeitvorschläge sind meine Faustwerte. Laut Unterlagen hast du im echten Abitur insgesamt 300 Minuten inklusive Auswahlzeit.</p>';
+    if(!PRO.on)h+=proCard("Die "+(K.length+KL.length)+" Übungsklausuren gehören zum Pro-Paket. "+PRO_TXT);
+    var kfa=kl.fa||"",kfe=kl.fe||"",KV=PRO.on?K:K.concat(KL),KS=KV.filter(function(k){return(!kfa||k.a===kfa)&&(!kfe||k.te===kfe)}).map(function(k,i){return{k:k,i:i}}).sort(function(x,y){var ao=Object.keys(AREAS),d=ao.indexOf(x.k.a)-ao.indexOf(y.k.a);return d||(x.k.te<y.k.te?-1:x.k.te>y.k.te?1:0)||x.i-y.i}).map(function(o){return o.k}),lastG="";
+    h+='<div class="card"><div class="grid2"><div><label for="kfa">Sachgebiet</label><select id="kfa" data-kf="fa">'+opt("","Alle",kfa)+Object.keys(AREAS).map(function(x){return opt(x,AREAS[x],kfa)}).join("")+'</select></div><div><label for="kfe">Prüfungsteil</label><select id="kfe" data-kf="fe">'+opt("","Teil A und B",kfe)+opt("A","Teil A (ohne Hilfsmittel)",kfe)+opt("B","Teil B (mit Hilfsmittel)",kfe)+'</select></div></div><p class="sm mut" style="margin:8px 0 0">'+KS.length+' von '+KV.length+' Klausuren</p></div>';
+    KS.forEach(function(k){var m=kl.mins[k.id]||k.min;
+      var gk=k.a+k.te;if(gk!==lastG){lastG=gk;h+='<h2 class="sec" style="margin:20px 0 4px;font-size:1.3rem">'+AREAS[k.a]+' · Teil '+k.te+(k.te==="A"?' (ohne Hilfsmittel, '+k.pts+' Punkte)':' (mit Hilfsmittel, '+k.pts+' Punkte)')+'</h2>'}
+      if(k.lock){h+='<div class="card task a-'+k.a+'"><div><span class="badge '+k.a+'">'+AREAS[k.a]+'</span><span class="badge gray">Teil '+k.te+'</span><span class="badge gray">'+k.pts+' Punkte</span><span class="badge">Pro</span></div><h3 style="margin-top:6px">'+esc(k.title)+'</h3><p class="sm mut">Diese Klausur gehört zum Pro-Paket.</p></div>';return}
+      h+='<div class="card task a-'+k.a+'"><div><span class="badge '+k.a+'">'+AREAS[k.a]+'</span><span class="badge gray">Teil '+k.te+(k.te==="A"?" · ohne Hilfsmittel":" · mit Hilfsmittel")+'</span><span class="badge gray">'+k.pts+' Punkte</span></div><h3 style="margin-top:6px">'+esc(k.title)+'</h3><p class="sm mut">'+fmt(k.intro)+'</p><div class="row"><label for="m'+k.id+'" style="margin:0">Minuten</label><input id="m'+k.id+'" type="number" min="5" max="300" value="'+m+'" data-a-in="kmin" data-v="'+k.id+'" style="width:90px"><button class="btn" data-a="kstart" data-v="'+k.id+'">Starten</button></div></div>'});
+    if(S.klaus.length)h+='<div class="card"><div class="cap">Bisherige Klausuren</div>'+S.klaus.slice(-6).reverse().map(function(r){var k=kById(r.id);return '<div class="row sb"><span>'+esc(k?k.title:r.id)+'</span><span><b>'+r.got+'/'+r.max+'</b> · '+np(Math.round(r.got/r.max*100))+' NP</span></div>'}).join("")+'<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="resetkl">'+(U.del.rk?"Wirklich löschen?":"Klausurergebnisse zurücksetzen")+'</button></div></div>';
+    return h}
+  if(kl.stage==="run"&&S.run){
+    var k=kById(S.run.id),rem=S.run.mins*60-(Date.now()-S.run.start)/1000;
+    h+='<div class="sticky"><span class="tm'+(rem<300?" warn":"")+'" id="tm">'+mmss(rem)+'</span><button class="btn" data-a="kend">'+(U.del.kend?"Wirklich abgeben?":"Abgeben")+'</button></div>';
+    h+='<div class="card"><h3>'+esc(k.title)+'</h3><p class="pre">'+fmt(k.intro)+'</p>'+gfx(k.g)+'<p class="sm mut">'+(k.te==="A"?"Teil A: ohne Hilfsmittel arbeiten.":"Teil B: Hilfsmittel erlaubt. Schreibe trotzdem den Ansatz auf.")+' Schreib deinen Lösungsweg unten auf oder auf Papier. Bewertet wird am Ende von dir selbst anhand des Bewertungsbogens.</p></div>';
+    k.parts.forEach(function(p,i){h+='<div class="card"><div><span class="badge">'+String.fromCharCode(97+i)+')</span><span class="badge gray">'+p.pts+' P.</span><span class="badge">'+esc(p.op)+'</span></div><p class="q pre">'+fmt(p.q)+'</p><textarea data-a-in="kans" data-v="'+i+'" aria-label="Lösung zu Teilaufgabe '+String.fromCharCode(97+i)+'" placeholder="Lösungsweg …">'+esc(S.run.ans[i]||"")+'</textarea>'+(OPEXP[p.op]?'<details><summary>Was verlangt „'+esc(p.op)+'“?</summary><div class="body sm">'+esc(OPEXP[p.op][1])+' '+esc(OPEXP[p.op][2])+'</div></details>':"")+'</div>'});
+    return h}
+  if(kl.stage==="grade"&&S.run){
+    var k2=kById(S.run.id);
+    h+=(C.img?'<div class="card"><h3>Fotos deiner Lösung</h3><p class="sm mut">Du hast auf Papier gerechnet? Lade hier Fotos aller Seiten hoch. Bei jeder Teilaufgabe kannst du dann einen Korrekturvorschlag der KI holen. Die KI schlägt nur vor. Die Punkte vergibst du selbst im Bewertungsbogen, mit der Musterlösung als Vergleich.</p>'+photoHTML("kall")+'</div>':"")+'<div class="card"><h3>Bewertungsbogen: '+esc(k2.title)+'</h3><p class="sm mut">Vergleiche mit der Musterlösung. Hake nur Punkte an, die in deiner Lösung wirklich stehen (Ansatz, Zwischenschritt, Ergebnis, Begründung, Einheit). Andere Lösungswege sind erlaubt, wenn sie richtig sind.</p></div>';
+    k2.parts.forEach(function(p,i){
+      h+='<div class="card"><div><span class="badge">'+String.fromCharCode(97+i)+')</span><span class="badge">'+esc(p.op)+'</span><span class="badge gray">'+p.pts+' P.</span></div><p class="pre"><b>'+fmt(p.q)+'</b></p><div class="note pre"><b>Deine Lösung:</b>\n'+esc(S.run.ans[i]||"(nichts aufgeschrieben, oder auf Papier)")+'</div><div class="op pre"><b>Musterlösung:</b>\n'+fmt(p.mod)+'</div>'+corrHTML("k"+k2.id+"_"+i,["kcorr",String(i)],'<div class="row"><button class="btn ghost sm" data-a="kapply" data-v="'+i+'" id="ka-k'+k2.id+'_'+i+'" hidden>Vorschlag in den Bewertungsbogen übernehmen</button></div>');
+      p.cr.forEach(function(c,j){h+='<label class="crit"><input type="checkbox" class="kc" data-p="'+i+'" data-j="'+j+'"><span>'+fmt(c[0])+' <span class="mut">('+c[1]+' P.)</span></span></label>'});
+      if(p.tip)h+='<div class="lose"><b>Hier gehen oft Punkte verloren:</b> '+fmt(p.tip)+'</div>';
+      h+='</div>'});
+    h+='<button class="btn" data-a="ksave">Auswertung speichern</button>';return h}
+  if(kl.stage==="result"&&kl.result){
+    var r=kl.result,pct=Math.round(r.got/r.max*100);
+    h+='<div class="card ruled"><h2>'+esc(r.title)+'</h2><p class="score">'+r.got+' / '+r.max+' Punkte</p><p><b>'+pct+' %</b> · Richtwert: <b>'+np(pct)+' Notenpunkte</b> · Zeit: '+mmss(r.secs)+' von '+r.mins+':00 Minuten</p><p class="note">Der Notenpunkte-Wert folgt dem üblichen NRW-Prozentschlüssel als Richtwert. Maßgeblich ist das Bewertungsraster der echten Aufgabe und deiner Schule. Selbstbewertung ist meist etwas großzügig: Sei streng.</p></div>';
+    h+='<div class="card"><div class="cap">Teilaufgaben</div>'+r.parts.map(function(p,i){return '<div class="row sb"><span>'+String.fromCharCode(97+i)+') '+esc(p.op)+'</span><b>'+p.got+'/'+p.max+'</b></div>'}).join("")+'</div>';
+    var lost=[];r.parts.forEach(function(p){if(p.got<p.max&&p.tip)lost.push(p.tip)});
+    if(lost.length)h+='<div class="card"><div class="cap">Hier hast du Punkte liegen lassen</div><ul>'+lost.map(function(x){return '<li>'+fmt(x)+'</li>'}).join("")+'</ul></div>';
+    h+='<div class="row"><button class="btn" data-a="kback">Weitere Klausur</button>'+(C.sample?'<button class="btn alt" data-a="askkl">Mit dem Tutor besprechen</button>':"")+'</div>';return h}
+  kl.stage="pick";return vKlausur()}
+
+/* ---------- Plan ---------- */
+function vPlan(){
+  var m=tagsByArea(),ex=S.exam||{name:"",date:"",topics:[]},ad=daysTo(S.abi),h='<header class="top"><div><h1>Plan</h1><div class="sub">Termine, Ziele, Lernplan, Statistik</div></div><span class="sync" id="sync"></span></header>';
+  h+='<div class="card"><h3>Meine Termine</h3><label for="abi">Abitur-Termin (Datum selbst eintragen)</label><input id="abi" type="date" data-a-in="abi" value="'+esc(S.abi)+'">';
+  h+='<label for="exn">Nächste Klausur</label><input id="exn" type="text" placeholder="z. B. Klausur Stochastik" data-a-in="exn" value="'+esc(ex.name)+'" style="width:100%"><label for="exd">Datum der Klausur</label><input id="exd" type="date" data-a-in="exd" value="'+esc(ex.date)+'">';
+  h+='<p class="cap" style="margin-top:12px">Themen der Klausur (tippen zum Auswählen)</p>';
+  Object.keys(AREAS).forEach(function(a){h+='<div><span class="badge '+a+'">'+AREAS[a]+'</span>'+m[a].map(function(x){return '<button class="chip'+((ex.topics||[]).indexOf(x)>=0?" on":"")+'" data-a="extopic" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</div>'});
+  h+='<p class="sm mut">Die gewählten Themen bekommen in der Tagesrunde mehr Gewicht, besonders in den letzten 14 Tagen vor der Klausur.</p>';
+  h+=(lim()?'<p class="sm mut">Tagesziel: 1 Runde pro Tag (eine Runde sind '+RSIZE+' Aufgaben). Mehr Runden gibt es mit Pro.</p>':'<label for="goal">Tagesziel (eine Runde sind '+RSIZE+' Aufgaben)</label><select id="goal" data-a-in="goal">'+[1,2,3,4].map(function(n){return opt(n,n+(n===1?" Runde":" Runden")+" pro Tag",rg())}).join("")+'</select>')+'<label for="aim">Mein Ziel in einem Satz</label><textarea id="aim" data-a-in="aim" style="min-height:70px" placeholder="z. B. 13 Punkte, vor allem Geometrie sicher machen">'+esc(S.aim)+'</textarea></div>';
+  /* Lernplan */
+  h+='<div class="card"><h3>Lernplan bis zum Abitur</h3>';
+  if(ad!==null&&ad>0){
+    var td=today(),ph=[["Auffrischen",0,.4,"Jeden Tag die Tagesrunde. Alle Themen einmal anfassen, Karten und Operatoren lesen."],["Gezielt üben",.4,.75,"Schwächen aus der Statistik, Teil-B-Aufgaben mit Hilfsmittel, Begründen üben."],["Klausuren",.75,.95,"Alle 3 bis 4 Tage eine Übungsklausur unter Zeit, danach Fehler sammeln."],["Feinschliff",.95,1,"Formeln, Operatoren, Fehlerliste, ausgeschlafen bleiben."]];
+    h+='<p class="sm mut">Das ist mein Vorschlag, keine offizielle Vorgabe. Passe ihn mit deiner Lehrkraft an. Noch <b>'+ad+' Tage</b> bis zum eingetragenen Termin, etwa <b>'+Math.round(ad/7)+' Wochen</b>.</p>';
+    ph.forEach(function(p){var a=Math.round(ad*p[1]),b=Math.round(ad*p[2]);if(b<=a)return;h+='<div class="crit"><div style="min-width:0"><b>'+p[0]+'</b> <span class="mut sm">'+dstr(td+a)+' bis '+dstr(td+b)+'</span><div class="sm">'+p[3]+'</div></div></div>'});
+    h+='<p class="sm mut">Mit dem Tagesziel von '+rg()+(rg()===1?' Runde':' Runden')+' sind das rund '+(rg()*RSIZE*7)+' Aufgaben pro Woche, also bis zum Termin etwa '+(rg()*RSIZE*ad)+' Aufgaben.</p>'}
+  else h+='<p class="mut">Trage oben deinen Abitur-Termin ein, dann entsteht hier ein Plan in vier Phasen.</p>';
+  h+='</div>';
+  /* Statistik */
+  h+='<div class="card"><h3>Statistik</h3>';
+  if(!S.hist.length)h+='<p class="mut">Noch keine Daten. Löse ein paar Aufgaben.</p>';
+  else{
+    Object.keys(AREAS).forEach(function(a){var hs=S.hist.filter(function(x){return x.a===a}).slice(-60),ok=hs.reduce(function(s,x){return s+x.ok},0),p=hs.length?Math.round(ok/hs.length*100):0;h+='<div class="row" style="flex-wrap:nowrap"><span style="width:90px">'+AREAS[a]+'</span><div class="bar '+a+'"><i style="width:'+p+'%"></i></div><span style="width:92px;text-align:right" class="sm">'+(hs.length?p+" % ("+hs.length+")":"–")+'</span></div>'});
+    var w=weakTopics(2).slice(0,5);
+    if(w.length)h+='<p class="cap" style="margin-top:14px">Schwächste Themen</p>'+w.map(function(x){return '<div class="row sb"><span><span class="badge '+x.a+'">'+AREAS[x.a]+'</span>'+esc(x.g)+' <span class="mut sm">'+Math.round(x.r*100)+' % von '+x.n+'</span></span><button class="btn alt sm" data-a="drill" data-v="'+esc(x.g)+'">Üben</button></div>'}).join("");
+    var et={},nm={rechen:"Rechenfehler",versteh:"Verständnisfehler",notation:"Notation",fluecht:"Flüchtigkeit"};S.hist.forEach(function(x){if(x.x)et[x.x]=(et[x.x]||0)+1});
+    var ek=Object.keys(et);if(ek.length)h+='<p class="cap" style="margin-top:14px">Fehlerarten</p><div>'+ek.map(function(k){return '<span class="chip on">'+(nm[k]||k)+': '+et[k]+'</span>'}).join("")+'</div>'+(et.versteh>=(et.rechen||0)?'<p class="sm mut">Überwiegend Verständnisfehler: Karten lesen und mit dem Tutor das Konzept klären.</p>':'<p class="sm mut">Überwiegend Rechenfehler: Zwischenschritte aufschreiben und Probe machen.</p>');
+    var bx=[0,0,0,0,0],P=pool();P.forEach(function(t){var e=S.box[t.id];if(e)bx[e.b]++});
+    h+='<p class="cap" style="margin-top:14px">Wissensstufen ('+P.length+' Aufgaben)</p><div>'+['Neu: '+(P.length-bx.reduce(function(a,b){return a+b},0)),'Stufe 1: '+bx[0],'Stufe 2: '+bx[1],'Stufe 3: '+bx[2],'Stufe 4: '+bx[3],'Sicher: '+bx[4]].map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div>'}
+  h+='</div>';
+  if(PROB&&PRO.on)h+='<div class="card"><h3>Pro-Zugang</h3><p class="sm mut">Aktiv. Die Pro-Inhalte stehen auch ohne Internet zur Verfügung.</p></div>';
+  h+='<div class="card"><h3>Daten</h3><p class="sm mut">Dein Fortschritt liegt in deinem Browser'+(C.ref?" und in deiner Cloud-Kopie":"")+'. Andere sehen ihn nicht.</p>'+(EXP?'<p class="sm mut">Er liegt nur auf diesem Gerät. Sichere ihn ab und zu als Datei. So kannst du ihn auf ein neues Gerät mitnehmen oder wiederherstellen, falls Browserdaten gelöscht werden.</p><div class="row"><button class="btn sm" data-a="bkup">Fortschritt sichern</button><label class="btn ghost sm" style="margin:0">Wiederherstellen<input type="file" accept=".json,application/json" hidden data-restore="1"></label></div>'+(U.bk?'<p class="sm" style="margin:8px 0 0">'+esc(U.bk)+'</p>':"")+'<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">':"")+'<p class="sm mut"><p class="sm mut">Setzt du den Fortschritt zurück, gelten alle Aufgaben und Klausuren wieder als neu. Termine, Tagesziel und dein Satz bleiben erhalten.</p><div class="row"><button class="btn alt sm" data-a="resetprog">'+(U.del.rp?"Wirklich zurücksetzen?":"Aufgaben und Klausuren neu starten")+'</button><button class="btn ghost sm" data-a="reset">'+(U.del.reset?"Wirklich alles löschen?":"Alles löschen (auch Termine)")+'</button></div></div>';
+  return h}
+
+/* ---------- Wissen ---------- */
+function cardsHTML(){
+  var q=U.kq.toLowerCase();
+  var r=CARDS.filter(function(c){return !q||c[0].toLowerCase().indexOf(q)>=0||c[1].toLowerCase().indexOf(q)>=0});
+  return r.length?r.map(function(c){return '<details><summary>'+esc(c[0])+'</summary><div class="body pre">'+fmt(c[1])+'</div></details>'}).join(""):'<p class="mut">Nichts gefunden.</p>'}
+function newOq(){var idx=shuffle(OPS.map(function(_,i){return i})).slice(0,6);return{q:idx.map(function(i){var w=shuffle(OPS.map(function(_,j){return j}).filter(function(j){return j!==i})).slice(0,3);return{i:i,o:shuffle([i].concat(w))}}),n:0,ok:0,sel:null}}
+function vWissen(){
+  var h='<header class="top"><div><h1>Wissen</h1><div class="sub">Formelkarten und Operatoren</div></div></header><div class="seg">';
+  [["karten","Formelkarten"],["ops","Operatoren"]].forEach(function(x){h+='<button class="chip'+(U.wk===x[0]?" on":"")+'" data-a="wk" data-v="'+x[0]+'">'+x[1]+'</button>'});
+  h+='</div>';
+  if(U.wk==="karten")h+='<label for="kq">Suchen</label><input id="kq" type="search" placeholder="z. B. Abstand, Binomial …" value="'+esc(U.kq)+'" style="width:100%"><div id="klist" style="margin-top:8px">'+cardsHTML()+'</div>';
+  else if(U.wk==="ops"){
+    h+='<p class="note">Operatoren sagen dir, was du aufschreiben musst. Fehlt es, fehlen Punkte.</p>'+OPS.map(function(o){return '<details><summary>'+esc(o[0])+'</summary><div class="body"><p>'+esc(o[1])+'</p><p class="lose">'+esc(o[2])+'</p></div></details>'}).join("");
+    if(!U.oq)U.oq=newOq();var oq=U.oq;
+    h+='<div class="card"><h3>Operatoren-Trainer</h3>';
+    if(oq.n>=oq.q.length)h+='<p class="score">'+oq.ok+' / '+oq.q.length+'</p><button class="btn" data-a="oqnew">Nochmal</button>';
+    else{var q=oq.q[oq.n];h+='<p class="cap">Frage '+(oq.n+1)+' von '+oq.q.length+'</p><p class="q">Welcher Operator passt? „'+esc(OPS[q.i][1])+'“</p>'+q.o.map(function(i){var cls="opt";if(oq.sel!==null){if(i===q.i)cls+=" ok";else if(i===oq.sel)cls+=" bad"}return '<button class="'+cls+'" data-a="oq" data-v="'+i+'"'+(oq.sel!==null?" disabled":"")+'>'+esc(OPS[i][0])+'</button>'}).join("")+(oq.sel!==null?'<div class="lose"><b>Worauf es ankommt:</b> '+esc(OPS[q.i][2])+'</div><button class="btn" data-a="oqnext">Weiter</button>':"")}
+    h+='</div>'}
+  return h}
+
+/* ---------- Tutor ---------- */
+var SYS="Du bist ein persönlicher Mathe-Tutor für den Leistungskurs Mathematik (Jahrgang 13, NRW, Zentralabitur 2027). Antworte auf Deutsch, in einfacher Sprache und knapp. Regeln: Erkläre Konzepte zuerst kurz, dann mit einem Beispiel. Bei Übungsaufgaben gib NICHT sofort die Lösung, sondern zuerst einen Hinweis oder eine Rückfrage. Die volle Lösung gibst du nur auf ausdrückliche Nachfrage. Wenn der Schüler einen Lösungsweg schickt: Finde den Fehler, benenne die Fehlerart (Rechenfehler, Verständnisfehler oder Notation) und erkläre ihn. Nutze Abituroperatoren (berechnen, bestimmen, zeigen, begründen, beurteilen) und erkläre, was der Operator verlangt. Sage, wo man typischerweise Punkte verliert. Erfinde keine Vorgaben des Abiturs. Wenn du dir unsicher bist, sag es. Formeln schreibst du in LaTeX zwischen Dollarzeichen, zum Beispiel $\\frac{1}{2}x^{2}$ oder $\\int_{0}^{1}f(x)\\,dx$, abgesetzte Formeln zwischen doppelten Dollarzeichen. Nutze nur $…$ und $$…$$, keine Klammer-Schreibweise. Befehle für das Hilfsmittel schreibst du in `Backticks`, zum Beispiel `Löse(x^2 = 4, x)`. Wichtig für GeoGebra: Dezimalzahlen mit Punkt. Das Hilfsmittel des Schülers ist die GeoGebra Rechner Suite. Wenn Fotos mit handschriftlichen Rechnungen angehängt sind, schreibst du zuerst kurz, wie du den Lösungsweg gelesen hast, sagst ehrlich, was unleserlich ist, und korrigierst dann mit Fehlerart. Eine offizielle Punktzahl vergibst du nicht.";
+function ctx(){var w=weakTopics(2).slice(0,4).map(function(x){return x.g+" ("+Math.round(x.r*100)+" % richtig)"}),s="";if(w.length)s+="\nSchwache Themen des Schülers: "+w.join(", ")+".";if(S.exam&&S.exam.name)s+="\nNächste Klausur: "+S.exam.name+(S.exam.date?" am "+S.exam.date:"")+(S.exam.topics&&S.exam.topics.length?", Themen: "+S.exam.topics.join(", "):"")+".";return s}
+function vTutor(){
+  var h='<header class="top"><div><h1>Tutor</h1><div class="sub">Fragen stellen, Lösungswege prüfen lassen</div></div></header>';
+  if(!C.sample)return h+'<div class="card"><p><b>Der KI-Tutor braucht die Anmeldung bei claude.ai.</b></p><p class="sm mut">Öffne den Link angemeldet in deinem Browser. Der Tutor antwortet im Stil deines Mathe-Tutors: erst Hinweise, dann Lösung auf Nachfrage.</p></div>';
+  h+='<p class="note">Der Tutor ist eine KI und kann sich irren. Prüfe wichtige Ergebnisse nach und halte dich im Zweifel an die Abiturvorgaben und deine Lehrkraft.</p><div class="seg">';
+  [["Erklär mir: ","Erklär mir"],["Gib mir einen Hinweis zu dieser Aufgabe: ","Hinweis"],["Korrigiere meinen Lösungsweg und benenne die Fehlerart:\n","Korrigieren"],["Üben: Gib mir eine Aufgabe zu ","Üben"]].forEach(function(x,i){h+='<button class="chip" data-a="tpre" data-v="'+i+'">'+x[1]+'</button>'});
+  h+='</div><div class="chat" id="chat">'+U.tut.map(function(m){return '<div class="msg '+(m.role==="user"?"u":"a")+'">'+md(m.content)+(m.imgs&&m.imgs.length?'<div class="thumbs">'+m.imgs.map(function(u){return '<span class="th"><img src="'+u+'" alt="Angehängtes Foto"></span>'}).join("")+'</div>':"")+'</div>'}).join("")+'</div>';
+  if(C.img)h+='<p class="sm mut" style="margin:8px 0 0">Handgerechnetes als Foto anhängen. Der Tutor liest es und korrigiert. Fotos werden nur für diese Nachricht gesendet.</p>'+photoHTML("tutor");
+  h+='<textarea id="tin" aria-label="Deine Nachricht" placeholder="Frage oder Lösungsweg …">'+esc(U.tin)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" data-a="tsend"'+(U.tbusy?" disabled":"")+'>Senden</button>'+(U.tbusy?'<button class="btn ghost" data-a="tstop">Stopp</button>':"")+(U.tut.length?'<button class="btn ghost" data-a="tnew">Neu beginnen</button>':"")+'</div>';
+  return h}
+function sendTutor(){
+  var txt=(U.tin||"").trim(),imgs=(C.img?(U.ph.tutor||[]):[]).slice();
+  if(!txt&&imgs.length)txt="Bitte lies meinen handschriftlichen Lösungsweg auf dem Foto, korrigiere ihn und benenne die Fehlerart.";
+  if(!txt||U.tbusy||!C.sample)return;
+  U.ph.tutor=[];
+  U.tut.push({role:"user",content:txt,imgs:imgs.map(function(p){return p.url})});U.tut.push({role:"assistant",content:""});U.tin="";U.tbusy=true;U.abort=new AbortController();render();
+  var msgs=U.tut.slice(0,-1).map(function(m,i){var c0=m.content+(m.imgs&&m.imgs.length?(i===U.tut.length-2?"\n[Angehängt: "+m.imgs.length+" Foto(s) mit handschriftlichen Rechnungen]":"\n[Hier war ein Foto angehängt, das du nicht mehr siehst]"):"");return{role:m.role,content:i===0?SYS+ctx()+"\n\n---\nNachricht des Schülers:\n"+c0:c0}});
+  var idx=U.tut.length-1;
+  C.sample(msgs,Object.assign(imgs.length?{images:imgs.map(function(p){return p.blob})}:{},{onText:function(u){U.tut[idx].content=u.text;var el=$("#chat");if(el&&el.lastChild){el.lastChild.innerHTML=md(u.text||"…")}},signal:U.abort.signal,cache:false,modelTier:imgs.length?"complex":"default"}))
+  .then(function(r){U.tut[idx].content=r.text||U.tut[idx].content}).catch(function(e){
+    var c=e&&e.code,t=U.tut[idx].content;
+    if(c==="cancelled"){if(!t)U.tut.splice(idx-1,2);}
+    else U.tut[idx].content=(t?t+"\n\n":"")+(c==="not_granted"?"Du hast dem Tutor die Freigabe nicht erteilt.":c==="rate_limited"?"Gerade zu viele Anfragen. Warte einen Moment und versuche es erneut.":"Der Tutor ist gerade nicht erreichbar. Versuche es später noch einmal.")})
+  .then(function(){U.tbusy=false;U.abort=null;if(U.tab==="tutor")render(true)})}
+function toTutor(text){U.tin=text;U.tab="tutor";try{location.hash="tutor"}catch(e){}render();window.scrollTo(0,0)}
+
+
+/* ---------- Fotos und KI-Korrektur ---------- */
+U.ph={};U.corr={};U.cb={};U.kap={};
+var SYSK="Du korrigierst den handschriftlichen Lösungsweg eines Schülers (Mathe-Leistungskurs, NRW, Abitur 2027) anhand von Fotos. Antworte auf Deutsch, knapp und in einfacher Sprache. Formeln schreibst du in LaTeX zwischen $…$. Gehe so vor: 1. Schreibe in ein bis zwei Sätzen, wie du den Lösungsweg gelesen hast, damit der Schüler Lesefehler bemerkt. Sage ehrlich, was du nicht lesen kannst, und rate nicht. 2. Benenne jeden Fehler mit der Fehlerart (Rechenfehler, Verständnisfehler oder Notation) und erkläre ihn. 3. Sage, wo man bei dieser Aufgabe typischerweise Punkte verliert. 4. Das ist nur eine Einschätzung, keine offizielle Punktvergabe. Die Musterlösung dient als Vergleich, andere richtige Wege sind erlaubt.";
+function prepImg(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.85)};
+  im.onerror=function(){URL.revokeObjectURL(u);rej()};im.src=u})}
+function thumbsHTML(k){return (U.ph[k]||[]).map(function(p,i){return '<span class="th"><img src="'+p.url+'" alt="Foto '+(i+1)+'"><button class="x" data-a="phdel" data-v="'+k+'|'+i+'" aria-label="Foto '+(i+1)+' entfernen">×</button></span>'}).join("")}
+function photoHTML(k){if(!C.sample||!C.img)return"";return '<div class="photo"><label class="btn ghost sm">Foto hinzufügen<input type="file" accept="image/*" multiple hidden data-ph-in="'+k+'"></label><span class="thumbs" id="th-'+k+'">'+thumbsHTML(k)+'</span></div>'}
+function addPhotos(k,files){var arr=U.ph[k]=U.ph[k]||[],list=[].slice.call(files).slice(0,Math.max(0,4-arr.length));
+  Promise.all(list.map(function(f){return prepImg(f).then(function(b){return{blob:b,url:URL.createObjectURL(b)}}).catch(function(){return null})})).then(function(r){
+    var bad=0;r.forEach(function(p){if(p)arr.push(p);else bad++});
+    var el=$("#th-"+k);if(el){el.innerHTML=thumbsHTML(k);if(bad)el.insertAdjacentHTML("beforeend",'<span class="sm mut">Ein Bild konnte nicht gelesen werden. Nimm ein JPEG- oder PNG-Foto.</span>')}})}
+function corrOut(k,txt){var el=$("#co-"+k);if(!el)return;var t=(txt||"").replace(/\n?PUNKTE:[^\n]*$/i,"").trim();el.innerHTML=t?md(t):"";el.hidden=!t}
+function corrHTML(k,btn,extra){if(!C.sample||!C.img)return"";
+  return '<div class="corr"><b>Handschrift prüfen lassen</b><p class="sm mut">Foto deines Rechenwegs hinzufügen. Es wird nur für die Korrektur an Claude gesendet und nicht in der App gespeichert. Lesbare Schrift und ein scharfes Foto helfen.</p>'+photoHTML(k)+'<div class="row"><button class="btn alt sm" data-a="'+btn[0]+'" data-v="'+btn[1]+'" id="cb-'+k+'">KI-Korrektur vorschlagen</button></div><div class="note pre" id="co-'+k+'"'+(U.corr[k]?"":" hidden")+'>'+(U.corr[k]?md(U.corr[k].replace(/\n?PUNKTE:[^\n]*$/i,"")):"")+'</div>'+(extra||"")+'</div>'}
+function askCorr(k,prompt,blobs,done){
+  if(!C.sample||!C.img||U.cb[k])return;
+  var bs=(blobs||[]).map(function(p){return p.blob});
+  if(!bs.length){corrOut(k,"Füge zuerst ein Foto hinzu.");return}
+  U.cb[k]=true;var bt=$("#cb-"+k);if(bt)bt.disabled=true;corrOut(k,"Die KI liest dein Foto …");
+  C.sample(prompt,{images:bs,cache:false,modelTier:"complex",onText:function(u){corrOut(k,u.text)}})
+  .then(function(r){U.corr[k]=r.text||"";corrOut(k,U.corr[k]);if(done)done(U.corr[k])})
+  .catch(function(e){var c=e&&e.code;corrOut(k,c==="not_granted"?"Du hast die Freigabe nicht erteilt.":c==="rate_limited"?"Gerade zu viele Anfragen. Warte einen Moment.":"Die Korrektur hat nicht geklappt. Versuche es mit einem schärferen Foto noch einmal.")})
+  .then(function(){U.cb[k]=false;var b2=$("#cb-"+k);if(b2)b2.disabled=false})}
+function klCrit(kx,i){return kx.parts[i].cr.map(function(c,j){return (j+1)+". "+c[0]+" ("+c[1]+" P.)"}).join("\n")}
+
+/* ---------- Rendering ---------- */
+function render(keep){
+  clearInterval(U.timer);
+  var main;
+  if(U.run&&(U.tab==="heute"||U.tab==="ueben"))main=vRun();
+  else if(lim()&&(U.tab==="ueben"||U.tab==="wissen"))main=vLocked(U.tab);
+  else main=({heute:vHeute,ueben:vUeben,klausur:vKlausur,plan:vPlan,wissen:vWissen,tutor:vTutor})[U.tab]();
+  var y=window.scrollY;
+  $("#v").innerHTML=main;
+  $("#nav").innerHTML=TABS.map(function(t){return '<button class="tab'+(U.tab===t[0]?" on":"")+'" data-a="tab" data-v="'+t[0]+'" aria-label="'+t[1]+'"'+(U.tab===t[0]?' aria-current="page"':"")+'><svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>'+t[1]+'</button>'}).join("");
+  chip();
+  if(U.tab==="klausur"&&U.kl.stage==="run"&&S.run)U.timer=setInterval(tick,1000);
+  if(keep)window.scrollTo(0,y)}
+
+/* ---------- Ereignisse ---------- */
+function setTab(t){U.tab=t;U.note="";if(U.run&&U.run.fin){U.run=null;U.cur=null}try{location.hash=t}catch(e){}if(t!=="klausur")U.del.kend=false;render();window.scrollTo(0,0)}
+function toggle(arr,v){var i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v)}
+function ensureExam(){if(!S.exam)S.exam={name:"",date:"",topics:[]};return S.exam}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-a]");if(!b)return;
+  var a=b.getAttribute("data-a"),v=b.getAttribute("data-v"),t,c=U.cur;
+  switch(a){
+  case"tab":setTab(v);break;
+  case"daily":startRun(pickN(RSIZE),"daily");break;
+  case"again":if(U.run.kind==="klt"){startRun(ktList(12),"klt");break}var AL=U.run.kind==="daily"?null:filtered();startRun(U.run.kind==="daily"?pickN(RSIZE):pickN(Math.min(10,AL.length),AL),U.run.kind);break;
+  case"bkup":try{var bl=new Blob([JSON.stringify(S)],{type:"application/json"}),aa=document.createElement("a"),dt=new Date().toISOString().slice(0,10);aa.href=URL.createObjectURL(bl);aa.download="abi-fortschritt-"+dt+".json";document.body.appendChild(aa);aa.click();setTimeout(function(){URL.revokeObjectURL(aa.href);aa.remove()},1500);U.bk="Datei erstellt. Bewahre sie an einem sicheren Ort auf."}catch(e){U.bk="Das Sichern hat nicht geklappt."}render(true);break;
+  case"klt":startRun(ktList(12),"klt");break;
+  case"unlock":proUnlock();break;
+  case"free":var FL=filtered();startRun(pickN(Math.min(10,FL.length),FL),"free");break;
+  case"drill":U.f={a:"",tg:v,te:"",lv:"",mode:"mix"};setTab("ueben");startRun(pickN(8,filtered()),"free");break;
+  case"teilb":U.f={a:"",tg:"",te:"B",lv:"",mode:"mix"};setTab("ueben");break;
+  case"quit":U.run=null;U.cur=null;render();window.scrollTo(0,0);break;
+  case"next":if(U.run.i+1>=U.run.q.length){U.run.fin=true;if(U.run.kind==="daily"&&!U.run.cnt){U.run.cnt=true;S.rounds=S.rounds||{};S.rounds[today()]=roundsOn(today())+1;save()}}else{U.run.i++;initCur()}render();window.scrollTo(0,0);break;
+  case"hint":c.hint=true;render(true);break;
+  case"mc":t=U.run.q[U.run.i];c.val=+v;finish(+v===t.c);break;
+  case"err":t=U.run.q[U.run.i];c.val=+v;finish(+v===t.b);break;
+  case"num":t=U.run.q[U.run.i];var s=$("#num").value;c.val=s;if(!s.trim())return;var x=parseNum(s);if(isNaN(x)){c.err="Das ist keine Zahl. Beispiel: 2,5 oder 1/3.";render(true);return}c.err="";finish(Math.abs(x-t.v)<=t.tol);break;
+  case"match":t=U.run.q[U.run.i];var sel=[].map.call(document.querySelectorAll(".ms"),function(e){return e.value});c.val=sel;if(sel.some(function(z){return z===""})){c.err="Bitte ordne jeder Zeile etwas zu.";render(true);return}c.err="";finish(sel.every(function(z,i){return +z===t.m[i]}));break;
+  case"rs1":c.val=$("#rs").value;c.stage=1;render(true);break;
+  case"rs2":t=U.run.q[U.run.i];var got=0,max=0;[].forEach.call(document.querySelectorAll(".cr"),function(e){var p=t.cr[+e.getAttribute("data-i")][1];max+=p;if(e.checked)got+=p});c.got=got;c.max=max;c.stage=2;finish(got/max>=.67);break;
+  case"et":c.x=v;var hs=S.hist[S.hist.length-1];if(hs){hs.x=v;save()}render(true);break;
+  case"asktask":t=U.run.q[U.run.i];toTutor("Ich verstehe diese Aufgabe nicht ("+AREAS[t.a]+", "+t.tg+"):\n"+t.q+"\nGib mir bitte erst einen Hinweis, ohne die Lösung.");break;
+  case"asksum":toTutor("Ich hatte in dieser Runde Fehler bei: "+U.run.res.filter(function(r){return!r.ok}).map(function(r){return r.t.tg}).filter(function(x,i,a){return a.indexOf(x)===i}).join(", ")+". Erkläre mir kurz, worauf ich bei diesen Themen achten muss.");break;
+  case"wk":U.wk=v;render();break;
+  case"oq":var oq=U.oq,q=oq.q[oq.n];oq.sel=+v;if(+v===q.i)oq.ok++;render(true);break;
+  case"oqnext":U.oq.n++;U.oq.sel=null;render(true);break;
+  case"oqnew":U.oq=newOq();render(true);break;
+  case"phdel":var pp=v.split("|"),pa=U.ph[pp[0]]||[];if(pa[+pp[1]]){try{URL.revokeObjectURL(pa[+pp[1]].url)}catch(e){}pa.splice(+pp[1],1)}var pt=$("#th-"+pp[0]);if(pt)pt.innerHTML=thumbsHTML(pp[0]);break;
+  case"ucorr":t=U.run&&U.run.q[U.run.i];if(!t)break;askCorr("u"+t.id,SYSK+"\n\nAufgabe ("+t.op+"): "+t.q+"\nMusterlösung und Erklärung: "+(t.e||"")+(t.t==="num"?"\nErwartetes Ergebnis: "+t.v+(t.u?" "+t.u:""):"")+"\n\nKorrigiere die Fotos.",U.ph["u"+t.id]);break;
+  case"kcorr":var kz=kById(S.run.id),ki=+v,kp=kz.parts[ki],kk2="k"+kz.id+"_"+ki,bl=(U.ph[kk2]&&U.ph[kk2].length)?U.ph[kk2]:U.ph.kall;
+    askCorr(kk2,SYSK+"\n\nKlausur „"+kz.title+"“. Teilaufgabe "+String.fromCharCode(97+ki)+") ("+kp.op+", "+kp.pts+" P.): "+kp.q+"\nMusterlösung: "+kp.mod+"\nBewertungskriterien:\n"+klCrit(kz,ki)+(S.run.ans[ki]?"\nGetippte Lösung des Schülers: "+S.run.ans[ki]:"")+"\n\nDie Fotos können mehrere Teilaufgaben enthalten. Beurteile nur diese Teilaufgabe. Beende deine Antwort mit genau einer letzten Zeile im Format PUNKTE: 1,0,1 mit einer Zahl pro Kriterium in der obigen Reihenfolge (1 = erfüllt, 0 = nicht erfüllt).",bl,function(txt){
+      var m=/PUNKTE:\s*([01](?:\s*,\s*[01])*)/i.exec(txt||"");if(m){U.kap[kk2]=m[1].split(",").map(function(x){return +x.trim()});var ab=$("#ka-"+kk2);if(ab)ab.hidden=false}});break;
+  case"kapply":var ka="k"+S.run.id+"_"+v,vals=U.kap[ka];if(vals)vals.forEach(function(x,j){var cb=document.querySelector('.kc[data-p="'+v+'"][data-j="'+j+'"]');if(cb)cb.checked=!!x});break;
+  case"extopic":toggle(ensureExam().topics,v);save();render(true);break;
+  case"resetprog":if(U.del.rp){S.box={};S.hist=[];S.days={};S.rounds={};S.klaus=[];S.run=null;U.run=null;U.cur=null;U.kl={stage:"pick",mins:{}};U.del={};save()}else{U.del.rp=true}render(true);break;
+  case"resetkl":if(U.del.rk){S.klaus=[];S.run=null;U.kl={stage:"pick",mins:{}};U.del={};save()}else{U.del.rk=true}render(true);break;
+  case"reset":if(U.del.reset){S=def();save();U.del={};U.run=null}else U.del.reset=true;render(true);break;
+  case"kstart":var kk=kById(v),mm=Math.max(5,Math.min(300,+(U.kl.mins[v]||kk.min)));S.run={id:v,start:Date.now(),mins:mm,ans:{}};save();U.kl.stage="run";render();window.scrollTo(0,0);break;
+  case"kend":if(!U.del.kend){U.del.kend=true;render(true);return}U.del.kend=false;S.run.end=Date.now();save();U.kl.stage="grade";render();window.scrollTo(0,0);break;
+  case"ksave":var kx=kById(S.run.id),parts=kx.parts.map(function(p){return{op:p.op,got:0,max:p.pts,tip:p.tip}});
+    [].forEach.call(document.querySelectorAll(".kc"),function(e){if(e.checked){var pi=+e.getAttribute("data-p"),cj=+e.getAttribute("data-j");parts[pi].got+=kx.parts[pi].cr[cj][1]}});
+    var tot=parts.reduce(function(s,p){return s+p.got},0),mx=parts.reduce(function(s,p){return s+p.max},0),secs=((S.run.end||Date.now())-S.run.start)/1000,td=today();
+    U.kl.result={title:kx.title,got:tot,max:mx,parts:parts,secs:secs,mins:S.run.mins};
+    S.klaus.push({id:kx.id,got:tot,max:mx,t:Date.now(),secs:Math.round(secs)});
+    parts.forEach(function(p){S.hist.push({i:"k:"+kx.id,ok:p.got/p.max>=.6?1:0,d:td,a:kx.a,g:"Klausur",x:""})});
+    S.days[td]=(S.days[td]||0)+parts.length;if(S.hist.length>600)S.hist=S.hist.slice(-600);
+    S.run=null;save();U.kl.stage="result";render();window.scrollTo(0,0);break;
+  case"kback":U.kl.stage="pick";render();window.scrollTo(0,0);break;
+  case"askkl":toTutor("Ich habe gerade die Übungsklausur „"+U.kl.result.title+"“ mit "+U.kl.result.got+" von "+U.kl.result.max+" Punkten geschrieben. Was sollte ich als Nächstes wiederholen?");break;
+  case"tpre":var P=["Erklär mir: ","Gib mir einen Hinweis zu dieser Aufgabe: ","Korrigiere meinen Lösungsweg und benenne die Fehlerart:\n","Üben: Gib mir eine Aufgabe zu "];U.tin=($("#tin").value||"")+P[+v];render(true);var ta=$("#tin");if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}break;
+  case"tsend":U.tin=$("#tin").value;sendTutor();break;
+  case"tstop":if(U.abort)U.abort.abort();break;
+  case"tnew":U.tut=[];render(true);break;
+  }
+});
+document.addEventListener("input",function(ev){
+  var el=ev.target,m=el.getAttribute&&el.getAttribute("data-m");
+  if(m){U[m][el.getAttribute("data-k")]=el.value;return}
+  var ai=el.getAttribute&&el.getAttribute("data-a-in");
+  if(ai==="kans"&&S.run){S.run.ans[el.getAttribute("data-v")]=el.value;lsSet()}
+  else if(ai==="kmin"){U.kl.mins[el.getAttribute("data-v")]=+el.value}
+  else if(ai==="abi"){S.abi=el.value;save()}
+  else if(ai==="exn"){ensureExam().name=el.value;save()}
+  else if(ai==="exd"){ensureExam().date=el.value;save()}
+  else if(ai==="aim"){S.aim=el.value;save()}
+  if(el.id==="kq"){U.kq=el.value;$("#klist").innerHTML=cardsHTML()}
+  if(el.id==="tin")U.tin=el.value});
+document.addEventListener("change",function(ev){
+  var el=ev.target,m=el.getAttribute&&el.getAttribute("data-m");
+  if(el.getAttribute&&el.getAttribute("data-restore")&&el.files&&el.files[0]){var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||o.v!==2||typeof o.box!=="object")throw 0;S=o;lsSet();U.run=null;U.cur=null;U.bk="Fortschritt wiederhergestellt."}catch(e){U.bk="Diese Datei passt nicht zur App."}render(true)};fr.readAsText(el.files[0]);el.value="";return}
+  if(el.getAttribute&&el.getAttribute("data-ph-in")){addPhotos(el.getAttribute("data-ph-in"),el.files);el.value="";return}
+  if(el.getAttribute&&el.getAttribute("data-a-in")==="abi"){render(true);return}
+  if(el.getAttribute&&el.getAttribute("data-a-in")==="goal"){S.rg=+el.value;save();render(true);return}
+  var kf=el.getAttribute&&el.getAttribute("data-kf");
+  if(kf){U.kl[kf]=el.value;render(true);return}
+  var f=el.getAttribute&&el.getAttribute("data-f");
+  if(f){U.f[f]=el.value;if(f==="a")U.f.tg="";U.note="";render(true)}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target.id==="num"){var b=$('[data-a="num"]');if(b)b.click()}if(ev.key==="Enter"&&ev.target.id==="pcode"){var b2=$('[data-a="unlock"]');if(b2)b2.click()}});
+window.addEventListener("hashchange",function(){try{var h=(location.hash||"").slice(1);if(h!==U.tab&&TABS.some(function(t){return t[0]===h})){U.tab=h;render();window.scrollTo(0,0)}}catch(e){}});
+
+proLoad();render();initCloud();proRevalidate();
+if(EXP){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>
